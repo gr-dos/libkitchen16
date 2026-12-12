@@ -1,0 +1,1249 @@
+-1 0 - %s @
+-1 1 - %s \x20
+1 1 - %s a 6100
+1 3 - %s abc 61626300
+1 4 - %s \x20abc 61626300
+1 4 - %s \x09abc\x20def 61626300
+1 3 - %s abc\x0a 61626300
+1 3 - %s a\x01b 61016200
+1 2 - %s \x80\xff\x20 80ff00
+1 1 - %s a\x20b\x20c 6100
+1 40 - %s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+-1 2 - %s \x0d\x0a
+1 3 - %s \x0b\x0cq 7100
+1 1 - %s % 2500
+1 1 - %s ] 5d00
+1 1 - %s - 2d00
+1 1 - %s ^ 5e00
+1 7 - %s abc]def 6162635d64656600
+1 3 - %s a-z 612d7a00
+1 3 - %s ZZZ 5a5a5a00
+1 2 - %s \x01\x02 010200
+1 2 - %s \xff\xfe fffe00
+-1 0 - %3s @
+-1 1 - %3s \x20
+1 1 - %3s a 6100
+1 3 - %3s abc 61626300
+1 4 - %3s \x20abc 61626300
+1 4 - %3s \x09abc\x20def 61626300
+1 3 - %3s abc\x0a 61626300
+1 3 - %3s a\x01b 61016200
+1 2 - %3s \x80\xff\x20 80ff00
+1 1 - %3s a\x20b\x20c 6100
+1 3 - %3s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78787800
+-1 2 - %3s \x0d\x0a
+1 3 - %3s \x0b\x0cq 7100
+1 1 - %3s % 2500
+1 1 - %3s ] 5d00
+1 1 - %3s - 2d00
+1 1 - %3s ^ 5e00
+1 3 - %3s abc]def 61626300
+1 3 - %3s a-z 612d7a00
+1 3 - %3s ZZZ 5a5a5a00
+1 2 - %3s \x01\x02 010200
+1 2 - %3s \xff\xfe fffe00
+-1 0 - %1s @
+-1 1 - %1s \x20
+1 1 - %1s a 6100
+1 1 - %1s abc 6100
+1 2 - %1s \x20abc 6100
+1 2 - %1s \x09abc\x20def 6100
+1 1 - %1s abc\x0a 6100
+1 1 - %1s a\x01b 6100
+1 1 - %1s \x80\xff\x20 8000
+1 1 - %1s a\x20b\x20c 6100
+1 1 - %1s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7800
+-1 2 - %1s \x0d\x0a
+1 3 - %1s \x0b\x0cq 7100
+1 1 - %1s % 2500
+1 1 - %1s ] 5d00
+1 1 - %1s - 2d00
+1 1 - %1s ^ 5e00
+1 1 - %1s abc]def 6100
+1 1 - %1s a-z 6100
+1 1 - %1s ZZZ 5a00
+1 1 - %1s \x01\x02 0100
+1 1 - %1s \xff\xfe ff00
+-1 0 - %*s%s @
+-1 1 - %*s%s \x20
+0 1 - %*s%s a
+0 3 - %*s%s abc
+0 4 - %*s%s \x20abc
+1 8 - %*s%s \x09abc\x20def 64656600
+0 4 - %*s%s abc\x0a
+0 3 - %*s%s a\x01b
+0 3 - %*s%s \x80\xff\x20
+1 3 - %*s%s a\x20b\x20c 6200
+0 40 - %*s%s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-1 2 - %*s%s \x0d\x0a
+0 3 - %*s%s \x0b\x0cq
+0 1 - %*s%s %
+0 1 - %*s%s ]
+0 1 - %*s%s -
+0 1 - %*s%s ^
+0 7 - %*s%s abc]def
+0 3 - %*s%s a-z
+0 3 - %*s%s ZZZ
+0 2 - %*s%s \x01\x02
+0 2 - %*s%s \xff\xfe
+-1 0 - %c @
+1 1 - %c \x20 20
+1 1 - %c a 61
+1 1 - %c abc 61
+1 1 - %c \x20abc 20
+1 1 - %c \x09abc\x20def 09
+1 1 - %c abc\x0a 61
+1 1 - %c a\x01b 61
+1 1 - %c \x80\xff\x20 80
+1 1 - %c a\x20b\x20c 61
+1 1 - %c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+1 1 - %c \x0d\x0a 0d
+1 1 - %c \x0b\x0cq 0b
+1 1 - %c % 25
+1 1 - %c ] 5d
+1 1 - %c - 2d
+1 1 - %c ^ 5e
+1 1 - %c abc]def 61
+1 1 - %c a-z 61
+1 1 - %c ZZZ 5a
+1 1 - %c \x01\x02 01
+1 1 - %c \xff\xfe ff
+-1 0 - %1c @
+1 1 - %1c \x20 20
+1 1 - %1c a 61
+1 1 - %1c abc 61
+1 1 - %1c \x20abc 20
+1 1 - %1c \x09abc\x20def 09
+1 1 - %1c abc\x0a 61
+1 1 - %1c a\x01b 61
+1 1 - %1c \x80\xff\x20 80
+1 1 - %1c a\x20b\x20c 61
+1 1 - %1c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+1 1 - %1c \x0d\x0a 0d
+1 1 - %1c \x0b\x0cq 0b
+1 1 - %1c % 25
+1 1 - %1c ] 5d
+1 1 - %1c - 2d
+1 1 - %1c ^ 5e
+1 1 - %1c abc]def 61
+1 1 - %1c a-z 61
+1 1 - %1c ZZZ 5a
+1 1 - %1c \x01\x02 01
+1 1 - %1c \xff\xfe ff
+-1 0 - %2c @
+0 1 - %2c \x20 20
+0 1 - %2c a 61
+1 2 - %2c abc 6162
+1 2 - %2c \x20abc 2061
+1 2 - %2c \x09abc\x20def 0961
+1 2 - %2c abc\x0a 6162
+1 2 - %2c a\x01b 6101
+1 2 - %2c \x80\xff\x20 80ff
+1 2 - %2c a\x20b\x20c 6120
+1 2 - %2c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878
+1 2 - %2c \x0d\x0a 0d0a
+1 2 - %2c \x0b\x0cq 0b0c
+0 1 - %2c % 25
+0 1 - %2c ] 5d
+0 1 - %2c - 2d
+0 1 - %2c ^ 5e
+1 2 - %2c abc]def 6162
+1 2 - %2c a-z 612d
+1 2 - %2c ZZZ 5a5a
+1 2 - %2c \x01\x02 0102
+1 2 - %2c \xff\xfe fffe
+-1 0 - %5c @
+0 1 - %5c \x20 20
+0 1 - %5c a 61
+0 3 - %5c abc 616263
+0 4 - %5c \x20abc 20616263
+1 5 - %5c \x09abc\x20def 0961626320
+0 4 - %5c abc\x0a 6162630a
+0 3 - %5c a\x01b 610162
+0 3 - %5c \x80\xff\x20 80ff20
+1 5 - %5c a\x20b\x20c 6120622063
+1 5 - %5c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878
+0 2 - %5c \x0d\x0a 0d0a
+0 3 - %5c \x0b\x0cq 0b0c71
+0 1 - %5c % 25
+0 1 - %5c ] 5d
+0 1 - %5c - 2d
+0 1 - %5c ^ 5e
+1 5 - %5c abc]def 6162635d64
+0 3 - %5c a-z 612d7a
+0 3 - %5c ZZZ 5a5a5a
+0 2 - %5c \x01\x02 0102
+0 2 - %5c \xff\xfe fffe
+-1 0 - %*c%c @
+0 1 - %*c%c \x20
+0 1 - %*c%c a
+1 2 - %*c%c abc 62
+1 2 - %*c%c \x20abc 61
+1 2 - %*c%c \x09abc\x20def 61
+1 2 - %*c%c abc\x0a 62
+1 2 - %*c%c a\x01b 01
+1 2 - %*c%c \x80\xff\x20 ff
+1 2 - %*c%c a\x20b\x20c 20
+1 2 - %*c%c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+1 2 - %*c%c \x0d\x0a 0a
+1 2 - %*c%c \x0b\x0cq 0c
+0 1 - %*c%c %
+0 1 - %*c%c ]
+0 1 - %*c%c -
+0 1 - %*c%c ^
+1 2 - %*c%c abc]def 62
+1 2 - %*c%c a-z 2d
+1 2 - %*c%c ZZZ 5a
+1 2 - %*c%c \x01\x02 02
+1 2 - %*c%c \xff\xfe fe
+-1 0 - %c%c%c @
+1 1 - %c%c%c \x20 20
+1 1 - %c%c%c a 61
+3 3 - %c%c%c abc 61 62 63
+3 3 - %c%c%c \x20abc 20 61 62
+3 3 - %c%c%c \x09abc\x20def 09 61 62
+3 3 - %c%c%c abc\x0a 61 62 63
+3 3 - %c%c%c a\x01b 61 01 62
+3 3 - %c%c%c \x80\xff\x20 80 ff 20
+3 3 - %c%c%c a\x20b\x20c 61 20 62
+3 3 - %c%c%c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78 78 78
+2 2 - %c%c%c \x0d\x0a 0d 0a
+3 3 - %c%c%c \x0b\x0cq 0b 0c 71
+1 1 - %c%c%c % 25
+1 1 - %c%c%c ] 5d
+1 1 - %c%c%c - 2d
+1 1 - %c%c%c ^ 5e
+3 3 - %c%c%c abc]def 61 62 63
+3 3 - %c%c%c a-z 61 2d 7a
+3 3 - %c%c%c ZZZ 5a 5a 5a
+2 2 - %c%c%c \x01\x02 01 02
+2 2 - %c%c%c \xff\xfe ff fe
+-1 0 - %[a] @
+0 0 - %[a] \x20
+1 1 - %[a] a 6100
+1 1 - %[a] abc 6100
+0 0 - %[a] \x20abc
+0 0 - %[a] \x09abc\x20def
+1 1 - %[a] abc\x0a 6100
+1 1 - %[a] a\x01b 6100
+0 0 - %[a] \x80\xff\x20
+1 1 - %[a] a\x20b\x20c 6100
+0 0 - %[a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[a] \x0d\x0a
+0 0 - %[a] \x0b\x0cq
+0 0 - %[a] %
+0 0 - %[a] ]
+0 0 - %[a] -
+0 0 - %[a] ^
+1 1 - %[a] abc]def 6100
+1 1 - %[a] a-z 6100
+0 0 - %[a] ZZZ
+0 0 - %[a] \x01\x02
+0 0 - %[a] \xff\xfe
+-1 0 - %[abc] @
+0 0 - %[abc] \x20
+1 1 - %[abc] a 6100
+1 3 - %[abc] abc 61626300
+0 0 - %[abc] \x20abc
+0 0 - %[abc] \x09abc\x20def
+1 3 - %[abc] abc\x0a 61626300
+1 1 - %[abc] a\x01b 6100
+0 0 - %[abc] \x80\xff\x20
+1 1 - %[abc] a\x20b\x20c 6100
+0 0 - %[abc] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[abc] \x0d\x0a
+0 0 - %[abc] \x0b\x0cq
+0 0 - %[abc] %
+0 0 - %[abc] ]
+0 0 - %[abc] -
+0 0 - %[abc] ^
+1 3 - %[abc] abc]def 61626300
+1 1 - %[abc] a-z 6100
+0 0 - %[abc] ZZZ
+0 0 - %[abc] \x01\x02
+0 0 - %[abc] \xff\xfe
+-1 0 - %[^abc] @
+1 1 - %[^abc] \x20 2000
+0 0 - %[^abc] a
+0 0 - %[^abc] abc
+1 1 - %[^abc] \x20abc 2000
+1 1 - %[^abc] \x09abc\x20def 0900
+0 0 - %[^abc] abc\x0a
+0 0 - %[^abc] a\x01b
+1 3 - %[^abc] \x80\xff\x20 80ff2000
+0 0 - %[^abc] a\x20b\x20c
+1 40 - %[^abc] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[^abc] \x0d\x0a 0d0a00
+1 3 - %[^abc] \x0b\x0cq 0b0c7100
+1 1 - %[^abc] % 2500
+1 1 - %[^abc] ] 5d00
+1 1 - %[^abc] - 2d00
+1 1 - %[^abc] ^ 5e00
+0 0 - %[^abc] abc]def
+0 0 - %[^abc] a-z
+1 3 - %[^abc] ZZZ 5a5a5a00
+1 2 - %[^abc] \x01\x02 010200
+1 2 - %[^abc] \xff\xfe fffe00
+-1 0 - %[a-z] @
+0 0 - %[a-z] \x20
+1 1 - %[a-z] a 6100
+1 3 - %[a-z] abc 61626300
+0 0 - %[a-z] \x20abc
+0 0 - %[a-z] \x09abc\x20def
+1 3 - %[a-z] abc\x0a 61626300
+1 1 - %[a-z] a\x01b 6100
+0 0 - %[a-z] \x80\xff\x20
+1 1 - %[a-z] a\x20b\x20c 6100
+1 40 - %[a-z] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+0 0 - %[a-z] \x0d\x0a
+0 0 - %[a-z] \x0b\x0cq
+0 0 - %[a-z] %
+0 0 - %[a-z] ]
+0 0 - %[a-z] -
+0 0 - %[a-z] ^
+1 3 - %[a-z] abc]def 61626300
+1 1 - %[a-z] a-z 6100
+0 0 - %[a-z] ZZZ
+0 0 - %[a-z] \x01\x02
+0 0 - %[a-z] \xff\xfe
+-1 0 - %[^a-z] @
+1 1 - %[^a-z] \x20 2000
+0 0 - %[^a-z] a
+0 0 - %[^a-z] abc
+1 1 - %[^a-z] \x20abc 2000
+1 1 - %[^a-z] \x09abc\x20def 0900
+0 0 - %[^a-z] abc\x0a
+0 0 - %[^a-z] a\x01b
+1 3 - %[^a-z] \x80\xff\x20 80ff2000
+0 0 - %[^a-z] a\x20b\x20c
+0 0 - %[^a-z] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+1 2 - %[^a-z] \x0d\x0a 0d0a00
+1 2 - %[^a-z] \x0b\x0cq 0b0c00
+1 1 - %[^a-z] % 2500
+1 1 - %[^a-z] ] 5d00
+1 1 - %[^a-z] - 2d00
+1 1 - %[^a-z] ^ 5e00
+0 0 - %[^a-z] abc]def
+0 0 - %[^a-z] a-z
+1 3 - %[^a-z] ZZZ 5a5a5a00
+1 2 - %[^a-z] \x01\x02 010200
+1 2 - %[^a-z] \xff\xfe fffe00
+-1 0 - %[]] @
+0 0 - %[]] \x20
+0 0 - %[]] a
+0 0 - %[]] abc
+0 0 - %[]] \x20abc
+0 0 - %[]] \x09abc\x20def
+0 0 - %[]] abc\x0a
+0 0 - %[]] a\x01b
+0 0 - %[]] \x80\xff\x20
+0 0 - %[]] a\x20b\x20c
+0 0 - %[]] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[]] \x0d\x0a
+0 0 - %[]] \x0b\x0cq
+0 0 - %[]] %
+1 1 - %[]] ] 5d00
+0 0 - %[]] -
+0 0 - %[]] ^
+0 0 - %[]] abc]def
+0 0 - %[]] a-z
+0 0 - %[]] ZZZ
+0 0 - %[]] \x01\x02
+0 0 - %[]] \xff\xfe
+-1 0 - %[^]] @
+1 1 - %[^]] \x20 2000
+1 1 - %[^]] a 6100
+1 3 - %[^]] abc 61626300
+1 4 - %[^]] \x20abc 2061626300
+1 8 - %[^]] \x09abc\x20def 096162632064656600
+1 4 - %[^]] abc\x0a 6162630a00
+1 3 - %[^]] a\x01b 61016200
+1 3 - %[^]] \x80\xff\x20 80ff2000
+1 5 - %[^]] a\x20b\x20c 612062206300
+1 40 - %[^]] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[^]] \x0d\x0a 0d0a00
+1 3 - %[^]] \x0b\x0cq 0b0c7100
+1 1 - %[^]] % 2500
+0 0 - %[^]] ]
+1 1 - %[^]] - 2d00
+1 1 - %[^]] ^ 5e00
+1 3 - %[^]] abc]def 61626300
+1 3 - %[^]] a-z 612d7a00
+1 3 - %[^]] ZZZ 5a5a5a00
+1 2 - %[^]] \x01\x02 010200
+1 2 - %[^]] \xff\xfe fffe00
+-1 0 - %[]a] @
+0 0 - %[]a] \x20
+1 1 - %[]a] a 6100
+1 1 - %[]a] abc 6100
+0 0 - %[]a] \x20abc
+0 0 - %[]a] \x09abc\x20def
+1 1 - %[]a] abc\x0a 6100
+1 1 - %[]a] a\x01b 6100
+0 0 - %[]a] \x80\xff\x20
+1 1 - %[]a] a\x20b\x20c 6100
+0 0 - %[]a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[]a] \x0d\x0a
+0 0 - %[]a] \x0b\x0cq
+0 0 - %[]a] %
+1 1 - %[]a] ] 5d00
+0 0 - %[]a] -
+0 0 - %[]a] ^
+1 1 - %[]a] abc]def 6100
+1 1 - %[]a] a-z 6100
+0 0 - %[]a] ZZZ
+0 0 - %[]a] \x01\x02
+0 0 - %[]a] \xff\xfe
+-1 0 - %[^]a] @
+1 1 - %[^]a] \x20 2000
+0 0 - %[^]a] a
+0 0 - %[^]a] abc
+1 1 - %[^]a] \x20abc 2000
+1 1 - %[^]a] \x09abc\x20def 0900
+0 0 - %[^]a] abc\x0a
+0 0 - %[^]a] a\x01b
+1 3 - %[^]a] \x80\xff\x20 80ff2000
+0 0 - %[^]a] a\x20b\x20c
+1 40 - %[^]a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[^]a] \x0d\x0a 0d0a00
+1 3 - %[^]a] \x0b\x0cq 0b0c7100
+1 1 - %[^]a] % 2500
+0 0 - %[^]a] ]
+1 1 - %[^]a] - 2d00
+1 1 - %[^]a] ^ 5e00
+0 0 - %[^]a] abc]def
+0 0 - %[^]a] a-z
+1 3 - %[^]a] ZZZ 5a5a5a00
+1 2 - %[^]a] \x01\x02 010200
+1 2 - %[^]a] \xff\xfe fffe00
+-1 0 - %[-] @
+0 0 - %[-] \x20
+0 0 - %[-] a
+0 0 - %[-] abc
+0 0 - %[-] \x20abc
+0 0 - %[-] \x09abc\x20def
+0 0 - %[-] abc\x0a
+0 0 - %[-] a\x01b
+0 0 - %[-] \x80\xff\x20
+0 0 - %[-] a\x20b\x20c
+0 0 - %[-] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[-] \x0d\x0a
+0 0 - %[-] \x0b\x0cq
+0 0 - %[-] %
+0 0 - %[-] ]
+1 1 - %[-] - 2d00
+0 0 - %[-] ^
+0 0 - %[-] abc]def
+0 0 - %[-] a-z
+0 0 - %[-] ZZZ
+0 0 - %[-] \x01\x02
+0 0 - %[-] \xff\xfe
+-1 0 - %[a-] @
+0 0 - %[a-] \x20
+1 1 - %[a-] a 6100
+1 1 - %[a-] abc 6100
+0 0 - %[a-] \x20abc
+0 0 - %[a-] \x09abc\x20def
+1 1 - %[a-] abc\x0a 6100
+1 1 - %[a-] a\x01b 6100
+0 0 - %[a-] \x80\xff\x20
+1 1 - %[a-] a\x20b\x20c 6100
+0 0 - %[a-] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[a-] \x0d\x0a
+0 0 - %[a-] \x0b\x0cq
+0 0 - %[a-] %
+0 0 - %[a-] ]
+1 1 - %[a-] - 2d00
+0 0 - %[a-] ^
+1 1 - %[a-] abc]def 6100
+1 2 - %[a-] a-z 612d00
+0 0 - %[a-] ZZZ
+0 0 - %[a-] \x01\x02
+0 0 - %[a-] \xff\xfe
+-1 0 - %[-a] @
+0 0 - %[-a] \x20
+1 1 - %[-a] a 6100
+1 1 - %[-a] abc 6100
+0 0 - %[-a] \x20abc
+0 0 - %[-a] \x09abc\x20def
+1 1 - %[-a] abc\x0a 6100
+1 1 - %[-a] a\x01b 6100
+0 0 - %[-a] \x80\xff\x20
+1 1 - %[-a] a\x20b\x20c 6100
+0 0 - %[-a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[-a] \x0d\x0a
+0 0 - %[-a] \x0b\x0cq
+0 0 - %[-a] %
+0 0 - %[-a] ]
+1 1 - %[-a] - 2d00
+0 0 - %[-a] ^
+1 1 - %[-a] abc]def 6100
+1 2 - %[-a] a-z 612d00
+0 0 - %[-a] ZZZ
+0 0 - %[-a] \x01\x02
+0 0 - %[-a] \xff\xfe
+-1 0 - %[z-a] @
+0 0 - %[z-a] \x20
+1 1 - %[z-a] a 6100
+1 1 - %[z-a] abc 6100
+0 0 - %[z-a] \x20abc
+0 0 - %[z-a] \x09abc\x20def
+1 1 - %[z-a] abc\x0a 6100
+1 1 - %[z-a] a\x01b 6100
+0 0 - %[z-a] \x80\xff\x20
+1 1 - %[z-a] a\x20b\x20c 6100
+0 0 - %[z-a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[z-a] \x0d\x0a
+0 0 - %[z-a] \x0b\x0cq
+0 0 - %[z-a] %
+0 0 - %[z-a] ]
+1 1 - %[z-a] - 2d00
+0 0 - %[z-a] ^
+1 1 - %[z-a] abc]def 6100
+1 3 - %[z-a] a-z 612d7a00
+0 0 - %[z-a] ZZZ
+0 0 - %[z-a] \x01\x02
+0 0 - %[z-a] \xff\xfe
+-1 0 - %[a-c-e] @
+0 0 - %[a-c-e] \x20
+1 1 - %[a-c-e] a 6100
+1 3 - %[a-c-e] abc 61626300
+0 0 - %[a-c-e] \x20abc
+0 0 - %[a-c-e] \x09abc\x20def
+1 3 - %[a-c-e] abc\x0a 61626300
+1 1 - %[a-c-e] a\x01b 6100
+0 0 - %[a-c-e] \x80\xff\x20
+1 1 - %[a-c-e] a\x20b\x20c 6100
+0 0 - %[a-c-e] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[a-c-e] \x0d\x0a
+0 0 - %[a-c-e] \x0b\x0cq
+0 0 - %[a-c-e] %
+0 0 - %[a-c-e] ]
+0 0 - %[a-c-e] -
+0 0 - %[a-c-e] ^
+1 3 - %[a-c-e] abc]def 61626300
+1 1 - %[a-c-e] a-z 6100
+0 0 - %[a-c-e] ZZZ
+0 0 - %[a-c-e] \x01\x02
+0 0 - %[a-c-e] \xff\xfe
+-1 0 - %[^-] @
+1 1 - %[^-] \x20 2000
+1 1 - %[^-] a 6100
+1 3 - %[^-] abc 61626300
+1 4 - %[^-] \x20abc 2061626300
+1 8 - %[^-] \x09abc\x20def 096162632064656600
+1 4 - %[^-] abc\x0a 6162630a00
+1 3 - %[^-] a\x01b 61016200
+1 3 - %[^-] \x80\xff\x20 80ff2000
+1 5 - %[^-] a\x20b\x20c 612062206300
+1 40 - %[^-] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[^-] \x0d\x0a 0d0a00
+1 3 - %[^-] \x0b\x0cq 0b0c7100
+1 1 - %[^-] % 2500
+1 1 - %[^-] ] 5d00
+0 0 - %[^-] -
+1 1 - %[^-] ^ 5e00
+1 7 - %[^-] abc]def 6162635d64656600
+1 1 - %[^-] a-z 6100
+1 3 - %[^-] ZZZ 5a5a5a00
+1 2 - %[^-] \x01\x02 010200
+1 2 - %[^-] \xff\xfe fffe00
+-1 0 - %[^\x0a] @
+1 1 - %[^\x0a] \x20 2000
+1 1 - %[^\x0a] a 6100
+1 3 - %[^\x0a] abc 61626300
+1 4 - %[^\x0a] \x20abc 2061626300
+1 8 - %[^\x0a] \x09abc\x20def 096162632064656600
+1 3 - %[^\x0a] abc\x0a 61626300
+1 3 - %[^\x0a] a\x01b 61016200
+1 3 - %[^\x0a] \x80\xff\x20 80ff2000
+1 5 - %[^\x0a] a\x20b\x20c 612062206300
+1 40 - %[^\x0a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 1 - %[^\x0a] \x0d\x0a 0d00
+1 3 - %[^\x0a] \x0b\x0cq 0b0c7100
+1 1 - %[^\x0a] % 2500
+1 1 - %[^\x0a] ] 5d00
+1 1 - %[^\x0a] - 2d00
+1 1 - %[^\x0a] ^ 5e00
+1 7 - %[^\x0a] abc]def 6162635d64656600
+1 3 - %[^\x0a] a-z 612d7a00
+1 3 - %[^\x0a] ZZZ 5a5a5a00
+1 2 - %[^\x0a] \x01\x02 010200
+1 2 - %[^\x0a] \xff\xfe fffe00
+-1 0 - %[\x01-\x7f] @
+1 1 - %[\x01-\x7f] \x20 2000
+1 1 - %[\x01-\x7f] a 6100
+1 3 - %[\x01-\x7f] abc 61626300
+1 4 - %[\x01-\x7f] \x20abc 2061626300
+1 8 - %[\x01-\x7f] \x09abc\x20def 096162632064656600
+1 4 - %[\x01-\x7f] abc\x0a 6162630a00
+1 3 - %[\x01-\x7f] a\x01b 61016200
+0 0 - %[\x01-\x7f] \x80\xff\x20
+1 5 - %[\x01-\x7f] a\x20b\x20c 612062206300
+1 40 - %[\x01-\x7f] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[\x01-\x7f] \x0d\x0a 0d0a00
+1 3 - %[\x01-\x7f] \x0b\x0cq 0b0c7100
+1 1 - %[\x01-\x7f] % 2500
+1 1 - %[\x01-\x7f] ] 5d00
+1 1 - %[\x01-\x7f] - 2d00
+1 1 - %[\x01-\x7f] ^ 5e00
+1 7 - %[\x01-\x7f] abc]def 6162635d64656600
+1 3 - %[\x01-\x7f] a-z 612d7a00
+1 3 - %[\x01-\x7f] ZZZ 5a5a5a00
+1 2 - %[\x01-\x7f] \x01\x02 010200
+0 0 - %[\x01-\x7f] \xff\xfe
+-1 0 - %2[a-z] @
+0 0 - %2[a-z] \x20
+1 1 - %2[a-z] a 6100
+1 2 - %2[a-z] abc 616200
+0 0 - %2[a-z] \x20abc
+0 0 - %2[a-z] \x09abc\x20def
+1 2 - %2[a-z] abc\x0a 616200
+1 1 - %2[a-z] a\x01b 6100
+0 0 - %2[a-z] \x80\xff\x20
+1 1 - %2[a-z] a\x20b\x20c 6100
+1 2 - %2[a-z] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 787800
+0 0 - %2[a-z] \x0d\x0a
+0 0 - %2[a-z] \x0b\x0cq
+0 0 - %2[a-z] %
+0 0 - %2[a-z] ]
+0 0 - %2[a-z] -
+0 0 - %2[a-z] ^
+1 2 - %2[a-z] abc]def 616200
+1 1 - %2[a-z] a-z 6100
+0 0 - %2[a-z] ZZZ
+0 0 - %2[a-z] \x01\x02
+0 0 - %2[a-z] \xff\xfe
+-1 0 - %*[a-z]%s @
+0 0 - %*[a-z]%s \x20
+0 1 - %*[a-z]%s a
+0 3 - %*[a-z]%s abc
+0 0 - %*[a-z]%s \x20abc
+0 0 - %*[a-z]%s \x09abc\x20def
+0 4 - %*[a-z]%s abc\x0a
+1 3 - %*[a-z]%s a\x01b 016200
+0 0 - %*[a-z]%s \x80\xff\x20
+1 3 - %*[a-z]%s a\x20b\x20c 6200
+0 40 - %*[a-z]%s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %*[a-z]%s \x0d\x0a
+0 0 - %*[a-z]%s \x0b\x0cq
+0 0 - %*[a-z]%s %
+0 0 - %*[a-z]%s ]
+0 0 - %*[a-z]%s -
+0 0 - %*[a-z]%s ^
+1 7 - %*[a-z]%s abc]def 5d64656600
+1 3 - %*[a-z]%s a-z 2d7a00
+0 0 - %*[a-z]%s ZZZ
+0 0 - %*[a-z]%s \x01\x02
+0 0 - %*[a-z]%s \xff\xfe
+0 0 - %[] @
+0 0 - %[] \x20
+0 0 - %[] a
+0 0 - %[] abc
+0 0 - %[] \x20abc
+0 0 - %[] \x09abc\x20def
+0 0 - %[] abc\x0a
+0 0 - %[] a\x01b
+0 0 - %[] \x80\xff\x20
+0 0 - %[] a\x20b\x20c
+0 0 - %[] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[] \x0d\x0a
+0 0 - %[] \x0b\x0cq
+0 0 - %[] %
+0 0 - %[] ]
+0 0 - %[] -
+0 0 - %[] ^
+0 0 - %[] abc]def
+0 0 - %[] a-z
+0 0 - %[] ZZZ
+0 0 - %[] \x01\x02
+0 0 - %[] \xff\xfe
+0 0 - %[^] @
+0 0 - %[^] \x20
+0 0 - %[^] a
+0 0 - %[^] abc
+0 0 - %[^] \x20abc
+0 0 - %[^] \x09abc\x20def
+0 0 - %[^] abc\x0a
+0 0 - %[^] a\x01b
+0 0 - %[^] \x80\xff\x20
+0 0 - %[^] a\x20b\x20c
+0 0 - %[^] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[^] \x0d\x0a
+0 0 - %[^] \x0b\x0cq
+0 0 - %[^] %
+0 0 - %[^] ]
+0 0 - %[^] -
+0 0 - %[^] ^
+0 0 - %[^] abc]def
+0 0 - %[^] a-z
+0 0 - %[^] ZZZ
+0 0 - %[^] \x01\x02
+0 0 - %[^] \xff\xfe
+0 0 - %[a @
+0 0 - %[a \x20
+0 0 - %[a a
+0 0 - %[a abc
+0 0 - %[a \x20abc
+0 0 - %[a \x09abc\x20def
+0 0 - %[a abc\x0a
+0 0 - %[a a\x01b
+0 0 - %[a \x80\xff\x20
+0 0 - %[a a\x20b\x20c
+0 0 - %[a xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[a \x0d\x0a
+0 0 - %[a \x0b\x0cq
+0 0 - %[a %
+0 0 - %[a ]
+0 0 - %[a -
+0 0 - %[a ^
+0 0 - %[a abc]def
+0 0 - %[a a-z
+0 0 - %[a ZZZ
+0 0 - %[a \x01\x02
+0 0 - %[a \xff\xfe
+0 0 - %[^ @
+0 0 - %[^ \x20
+0 0 - %[^ a
+0 0 - %[^ abc
+0 0 - %[^ \x20abc
+0 0 - %[^ \x09abc\x20def
+0 0 - %[^ abc\x0a
+0 0 - %[^ a\x01b
+0 0 - %[^ \x80\xff\x20
+0 0 - %[^ a\x20b\x20c
+0 0 - %[^ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[^ \x0d\x0a
+0 0 - %[^ \x0b\x0cq
+0 0 - %[^ %
+0 0 - %[^ ]
+0 0 - %[^ -
+0 0 - %[^ ^
+0 0 - %[^ abc]def
+0 0 - %[^ a-z
+0 0 - %[^ ZZZ
+0 0 - %[^ \x01\x02
+0 0 - %[^ \xff\xfe
+-1 0 - %[a-z]%[^a-z] @
+0 0 - %[a-z]%[^a-z] \x20
+1 1 - %[a-z]%[^a-z] a 6100
+1 3 - %[a-z]%[^a-z] abc 61626300
+0 0 - %[a-z]%[^a-z] \x20abc
+0 0 - %[a-z]%[^a-z] \x09abc\x20def
+2 4 - %[a-z]%[^a-z] abc\x0a 61626300 0a00
+2 2 - %[a-z]%[^a-z] a\x01b 6100 0100
+0 0 - %[a-z]%[^a-z] \x80\xff\x20
+2 2 - %[a-z]%[^a-z] a\x20b\x20c 6100 2000
+1 40 - %[a-z]%[^a-z] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+0 0 - %[a-z]%[^a-z] \x0d\x0a
+0 0 - %[a-z]%[^a-z] \x0b\x0cq
+0 0 - %[a-z]%[^a-z] %
+0 0 - %[a-z]%[^a-z] ]
+0 0 - %[a-z]%[^a-z] -
+0 0 - %[a-z]%[^a-z] ^
+2 4 - %[a-z]%[^a-z] abc]def 61626300 5d00
+2 2 - %[a-z]%[^a-z] a-z 6100 2d00
+0 0 - %[a-z]%[^a-z] ZZZ
+0 0 - %[a-z]%[^a-z] \x01\x02
+0 0 - %[a-z]%[^a-z] \xff\xfe
+-1 0 - %[\x80-\xff] @
+0 0 - %[\x80-\xff] \x20
+0 0 - %[\x80-\xff] a
+0 0 - %[\x80-\xff] abc
+0 0 - %[\x80-\xff] \x20abc
+0 0 - %[\x80-\xff] \x09abc\x20def
+0 0 - %[\x80-\xff] abc\x0a
+0 0 - %[\x80-\xff] a\x01b
+1 2 - %[\x80-\xff] \x80\xff\x20 80ff00
+0 0 - %[\x80-\xff] a\x20b\x20c
+0 0 - %[\x80-\xff] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[\x80-\xff] \x0d\x0a
+0 0 - %[\x80-\xff] \x0b\x0cq
+0 0 - %[\x80-\xff] %
+0 0 - %[\x80-\xff] ]
+0 0 - %[\x80-\xff] -
+0 0 - %[\x80-\xff] ^
+0 0 - %[\x80-\xff] abc]def
+0 0 - %[\x80-\xff] a-z
+0 0 - %[\x80-\xff] ZZZ
+0 0 - %[\x80-\xff] \x01\x02
+1 2 - %[\x80-\xff] \xff\xfe fffe00
+0 0 - %ls @
+0 0 - %ls \x20
+0 0 - %ls a
+0 0 - %ls abc
+0 0 - %ls \x20abc
+0 0 - %ls \x09abc\x20def
+0 0 - %ls abc\x0a
+0 0 - %ls a\x01b
+0 0 - %ls \x80\xff\x20
+0 0 - %ls a\x20b\x20c
+0 0 - %ls xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %ls \x0d\x0a
+0 0 - %ls \x0b\x0cq
+0 0 - %ls %
+0 0 - %ls ]
+0 0 - %ls -
+0 0 - %ls ^
+0 0 - %ls abc]def
+0 0 - %ls a-z
+0 0 - %ls ZZZ
+0 0 - %ls \x01\x02
+0 0 - %ls \xff\xfe
+0 0 - %lc @
+0 0 - %lc \x20
+0 0 - %lc a
+0 0 - %lc abc
+0 0 - %lc \x20abc
+0 0 - %lc \x09abc\x20def
+0 0 - %lc abc\x0a
+0 0 - %lc a\x01b
+0 0 - %lc \x80\xff\x20
+0 0 - %lc a\x20b\x20c
+0 0 - %lc xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %lc \x0d\x0a
+0 0 - %lc \x0b\x0cq
+0 0 - %lc %
+0 0 - %lc ]
+0 0 - %lc -
+0 0 - %lc ^
+0 0 - %lc abc]def
+0 0 - %lc a-z
+0 0 - %lc ZZZ
+0 0 - %lc \x01\x02
+0 0 - %lc \xff\xfe
+0 0 - %l[a] @
+0 0 - %l[a] \x20
+0 0 - %l[a] a
+0 0 - %l[a] abc
+0 0 - %l[a] \x20abc
+0 0 - %l[a] \x09abc\x20def
+0 0 - %l[a] abc\x0a
+0 0 - %l[a] a\x01b
+0 0 - %l[a] \x80\xff\x20
+0 0 - %l[a] a\x20b\x20c
+0 0 - %l[a] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %l[a] \x0d\x0a
+0 0 - %l[a] \x0b\x0cq
+0 0 - %l[a] %
+0 0 - %l[a] ]
+0 0 - %l[a] -
+0 0 - %l[a] ^
+0 0 - %l[a] abc]def
+0 0 - %l[a] a-z
+0 0 - %l[a] ZZZ
+0 0 - %l[a] \x01\x02
+0 0 - %l[a] \xff\xfe
+-1 0 - %hs @
+-1 1 - %hs \x20
+1 1 - %hs a 6100
+1 3 - %hs abc 61626300
+1 4 - %hs \x20abc 61626300
+1 4 - %hs \x09abc\x20def 61626300
+1 3 - %hs abc\x0a 61626300
+1 3 - %hs a\x01b 61016200
+1 2 - %hs \x80\xff\x20 80ff00
+1 1 - %hs a\x20b\x20c 6100
+1 40 - %hs xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+-1 2 - %hs \x0d\x0a
+1 3 - %hs \x0b\x0cq 7100
+1 1 - %hs % 2500
+1 1 - %hs ] 5d00
+1 1 - %hs - 2d00
+1 1 - %hs ^ 5e00
+1 7 - %hs abc]def 6162635d64656600
+1 3 - %hs a-z 612d7a00
+1 3 - %hs ZZZ 5a5a5a00
+1 2 - %hs \x01\x02 010200
+1 2 - %hs \xff\xfe fffe00
+-1 0 - %Lc @
+1 1 - %Lc \x20 20
+1 1 - %Lc a 61
+1 1 - %Lc abc 61
+1 1 - %Lc \x20abc 20
+1 1 - %Lc \x09abc\x20def 09
+1 1 - %Lc abc\x0a 61
+1 1 - %Lc a\x01b 61
+1 1 - %Lc \x80\xff\x20 80
+1 1 - %Lc a\x20b\x20c 61
+1 1 - %Lc xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+1 1 - %Lc \x0d\x0a 0d
+1 1 - %Lc \x0b\x0cq 0b
+1 1 - %Lc % 25
+1 1 - %Lc ] 5d
+1 1 - %Lc - 2d
+1 1 - %Lc ^ 5e
+1 1 - %Lc abc]def 61
+1 1 - %Lc a-z 61
+1 1 - %Lc ZZZ 5a
+1 1 - %Lc \x01\x02 01
+1 1 - %Lc \xff\xfe ff
+-1 0 - %0s @
+-1 1 - %0s \x20
+1 1 - %0s a 6100
+1 3 - %0s abc 61626300
+1 4 - %0s \x20abc 61626300
+1 4 - %0s \x09abc\x20def 61626300
+1 3 - %0s abc\x0a 61626300
+1 3 - %0s a\x01b 61016200
+1 2 - %0s \x80\xff\x20 80ff00
+1 1 - %0s a\x20b\x20c 6100
+1 40 - %0s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+-1 2 - %0s \x0d\x0a
+1 3 - %0s \x0b\x0cq 7100
+1 1 - %0s % 2500
+1 1 - %0s ] 5d00
+1 1 - %0s - 2d00
+1 1 - %0s ^ 5e00
+1 7 - %0s abc]def 6162635d64656600
+1 3 - %0s a-z 612d7a00
+1 3 - %0s ZZZ 5a5a5a00
+1 2 - %0s \x01\x02 010200
+1 2 - %0s \xff\xfe fffe00
+-1 0 - %0c @
+1 1 - %0c \x20 20
+1 1 - %0c a 61
+1 1 - %0c abc 61
+1 1 - %0c \x20abc 20
+1 1 - %0c \x09abc\x20def 09
+1 1 - %0c abc\x0a 61
+1 1 - %0c a\x01b 61
+1 1 - %0c \x80\xff\x20 80
+1 1 - %0c a\x20b\x20c 61
+1 1 - %0c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+1 1 - %0c \x0d\x0a 0d
+1 1 - %0c \x0b\x0cq 0b
+1 1 - %0c % 25
+1 1 - %0c ] 5d
+1 1 - %0c - 2d
+1 1 - %0c ^ 5e
+1 1 - %0c abc]def 61
+1 1 - %0c a-z 61
+1 1 - %0c ZZZ 5a
+1 1 - %0c \x01\x02 01
+1 1 - %0c \xff\xfe ff
+-1 0 - %[^%] @
+1 1 - %[^%] \x20 2000
+1 1 - %[^%] a 6100
+1 3 - %[^%] abc 61626300
+1 4 - %[^%] \x20abc 2061626300
+1 8 - %[^%] \x09abc\x20def 096162632064656600
+1 4 - %[^%] abc\x0a 6162630a00
+1 3 - %[^%] a\x01b 61016200
+1 3 - %[^%] \x80\xff\x20 80ff2000
+1 5 - %[^%] a\x20b\x20c 612062206300
+1 40 - %[^%] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+1 2 - %[^%] \x0d\x0a 0d0a00
+1 3 - %[^%] \x0b\x0cq 0b0c7100
+0 0 - %[^%] %
+1 1 - %[^%] ] 5d00
+1 1 - %[^%] - 2d00
+1 1 - %[^%] ^ 5e00
+1 7 - %[^%] abc]def 6162635d64656600
+1 3 - %[^%] a-z 612d7a00
+1 3 - %[^%] ZZZ 5a5a5a00
+1 2 - %[^%] \x01\x02 010200
+1 2 - %[^%] \xff\xfe fffe00
+-1 0 - %[%] @
+0 0 - %[%] \x20
+0 0 - %[%] a
+0 0 - %[%] abc
+0 0 - %[%] \x20abc
+0 0 - %[%] \x09abc\x20def
+0 0 - %[%] abc\x0a
+0 0 - %[%] a\x01b
+0 0 - %[%] \x80\xff\x20
+0 0 - %[%] a\x20b\x20c
+0 0 - %[%] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+0 0 - %[%] \x0d\x0a
+0 0 - %[%] \x0b\x0cq
+1 1 - %[%] % 2500
+0 0 - %[%] ]
+0 0 - %[%] -
+0 0 - %[%] ^
+0 0 - %[%] abc]def
+0 0 - %[%] a-z
+0 0 - %[%] ZZZ
+0 0 - %[%] \x01\x02
+0 0 - %[%] \xff\xfe
+-1 0 - \x20%c @
+-1 1 - \x20%c \x20
+1 1 - \x20%c a 61
+1 1 - \x20%c abc 61
+1 2 - \x20%c \x20abc 61
+1 2 - \x20%c \x09abc\x20def 61
+1 1 - \x20%c abc\x0a 61
+1 1 - \x20%c a\x01b 61
+1 1 - \x20%c \x80\xff\x20 80
+1 1 - \x20%c a\x20b\x20c 61
+1 1 - \x20%c xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78
+-1 2 - \x20%c \x0d\x0a
+1 3 - \x20%c \x0b\x0cq 71
+1 1 - \x20%c % 25
+1 1 - \x20%c ] 5d
+1 1 - \x20%c - 2d
+1 1 - \x20%c ^ 5e
+1 1 - \x20%c abc]def 61
+1 1 - \x20%c a-z 61
+1 1 - \x20%c ZZZ 5a
+1 1 - \x20%c \x01\x02 01
+1 1 - \x20%c \xff\xfe ff
+-1 0 - \x20%[a-z] @
+-1 1 - \x20%[a-z] \x20
+1 1 - \x20%[a-z] a 6100
+1 3 - \x20%[a-z] abc 61626300
+1 4 - \x20%[a-z] \x20abc 61626300
+1 4 - \x20%[a-z] \x09abc\x20def 61626300
+1 3 - \x20%[a-z] abc\x0a 61626300
+1 1 - \x20%[a-z] a\x01b 6100
+0 0 - \x20%[a-z] \x80\xff\x20
+1 1 - \x20%[a-z] a\x20b\x20c 6100
+1 40 - \x20%[a-z] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+-1 2 - \x20%[a-z] \x0d\x0a
+1 3 - \x20%[a-z] \x0b\x0cq 7100
+0 0 - \x20%[a-z] %
+0 0 - \x20%[a-z] ]
+0 0 - \x20%[a-z] -
+0 0 - \x20%[a-z] ^
+1 3 - \x20%[a-z] abc]def 61626300
+1 1 - \x20%[a-z] a-z 6100
+0 0 - \x20%[a-z] ZZZ
+0 0 - \x20%[a-z] \x01\x02
+0 0 - \x20%[a-z] \xff\xfe
+-1 0 - %s\x20%s @
+-1 1 - %s\x20%s \x20
+1 1 - %s\x20%s a 6100
+1 3 - %s\x20%s abc 61626300
+1 4 - %s\x20%s \x20abc 61626300
+2 8 - %s\x20%s \x09abc\x20def 61626300 64656600
+1 4 - %s\x20%s abc\x0a 61626300
+1 3 - %s\x20%s a\x01b 61016200
+1 3 - %s\x20%s \x80\xff\x20 80ff00
+2 3 - %s\x20%s a\x20b\x20c 6100 6200
+1 40 - %s\x20%s xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800
+-1 2 - %s\x20%s \x0d\x0a
+1 3 - %s\x20%s \x0b\x0cq 7100
+1 1 - %s\x20%s % 2500
+1 1 - %s\x20%s ] 5d00
+1 1 - %s\x20%s - 2d00
+1 1 - %s\x20%s ^ 5e00
+1 7 - %s\x20%s abc]def 6162635d64656600
+1 3 - %s\x20%s a-z 612d7a00
+1 3 - %s\x20%s ZZZ 5a5a5a00
+1 2 - %s\x20%s \x01\x02 010200
+1 2 - %s\x20%s \xff\xfe fffe00
+-1 0 - %s%n @
+-1 1 - %s%n \x20
+1 1 - %s%n a 6100 0100
+1 3 - %s%n abc 61626300 0300
+1 4 - %s%n \x20abc 61626300 0400
+1 4 - %s%n \x09abc\x20def 61626300 0400
+1 3 - %s%n abc\x0a 61626300 0300
+1 3 - %s%n a\x01b 61016200 0300
+1 2 - %s%n \x80\xff\x20 80ff00 0200
+1 1 - %s%n a\x20b\x20c 6100 0100
+1 40 - %s%n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800 2800
+-1 2 - %s%n \x0d\x0a
+1 3 - %s%n \x0b\x0cq 7100 0300
+1 1 - %s%n % 2500 0100
+1 1 - %s%n ] 5d00 0100
+1 1 - %s%n - 2d00 0100
+1 1 - %s%n ^ 5e00 0100
+1 7 - %s%n abc]def 6162635d64656600 0700
+1 3 - %s%n a-z 612d7a00 0300
+1 3 - %s%n ZZZ 5a5a5a00 0300
+1 2 - %s%n \x01\x02 010200 0200
+1 2 - %s%n \xff\xfe fffe00 0200
+-1 0 - %c%n @
+1 1 - %c%n \x20 20 0100
+1 1 - %c%n a 61 0100
+1 1 - %c%n abc 61 0100
+1 1 - %c%n \x20abc 20 0100
+1 1 - %c%n \x09abc\x20def 09 0100
+1 1 - %c%n abc\x0a 61 0100
+1 1 - %c%n a\x01b 61 0100
+1 1 - %c%n \x80\xff\x20 80 0100
+1 1 - %c%n a\x20b\x20c 61 0100
+1 1 - %c%n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 78 0100
+1 1 - %c%n \x0d\x0a 0d 0100
+1 1 - %c%n \x0b\x0cq 0b 0100
+1 1 - %c%n % 25 0100
+1 1 - %c%n ] 5d 0100
+1 1 - %c%n - 2d 0100
+1 1 - %c%n ^ 5e 0100
+1 1 - %c%n abc]def 61 0100
+1 1 - %c%n a-z 61 0100
+1 1 - %c%n ZZZ 5a 0100
+1 1 - %c%n \x01\x02 01 0100
+1 1 - %c%n \xff\xfe ff 0100
+-1 0 - %[a-z]%n @
+0 0 - %[a-z]%n \x20
+1 1 - %[a-z]%n a 6100 0100
+1 3 - %[a-z]%n abc 61626300 0300
+0 0 - %[a-z]%n \x20abc
+0 0 - %[a-z]%n \x09abc\x20def
+1 3 - %[a-z]%n abc\x0a 61626300 0300
+1 1 - %[a-z]%n a\x01b 6100 0100
+0 0 - %[a-z]%n \x80\xff\x20
+1 1 - %[a-z]%n a\x20b\x20c 6100 0100
+1 40 - %[a-z]%n xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7878787878787878787878787878787878787878787878787878787878787878787878787878787800 2800
+0 0 - %[a-z]%n \x0d\x0a
+0 0 - %[a-z]%n \x0b\x0cq
+0 0 - %[a-z]%n %
+0 0 - %[a-z]%n ]
+0 0 - %[a-z]%n -
+0 0 - %[a-z]%n ^
+1 3 - %[a-z]%n abc]def 61626300 0300
+1 1 - %[a-z]%n a-z 6100 0100
+0 0 - %[a-z]%n ZZZ
+0 0 - %[a-z]%n \x01\x02
+0 0 - %[a-z]%n \xff\xfe
+1 500 - %500c yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy 7979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979
+1 499 - %499s yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy 7979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797900
+0 30 - %32767c zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz 7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a
+1 249 - %s \x01\x02\x03\x04\x05\x06\x07\x08\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f!"#$%&'()*+,-./0123456789:;<=>?\x40ABCDEFGHIJKLMNOPQRSTUVWXYZ[\x5c]^_`abcdefghijklmnopqrstuvwxyz{|}~\x7f\x80\x81\x82\x83\x84\x85\x86\x87\x88\x89\x8a\x8b\x8c\x8d\x8e\x8f\x90\x91\x92\x93\x94\x95\x96\x97\x98\x99\x9a\x9b\x9c\x9d\x9e\x9f\xa0\xa1\xa2\xa3\xa4\xa5\xa6\xa7\xa8\xa9\xaa\xab\xac\xad\xae\xaf\xb0\xb1\xb2\xb3\xb4\xb5\xb6\xb7\xb8\xb9\xba\xbb\xbc\xbd\xbe\xbf\xc0\xc1\xc2\xc3\xc4\xc5\xc6\xc7\xc8\xc9\xca\xcb\xcc\xcd\xce\xcf\xd0\xd1\xd2\xd3\xd4\xd5\xd6\xd7\xd8\xd9\xda\xdb\xdc\xdd\xde\xdf\xe0\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xea\xeb\xec\xed\xee\xef\xf0\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9\xfa\xfb\xfc\xfd\xfe\xff 01020304050607080e0f101112131415161718191a1b1c1d1e1f2122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff00
+0 0 - %^[V"g] f76g-
+0 0 - %[c:_R] \x40Hhf7A
+0 0 - %^[=KG] ^!~oEOq
+0 0 - %^[(#Tv#u] ,VI*Z
+0 0 - %^[TL86a] @
+0 0 - %[:n] hD1\x5cPc+e
+0 0 - %[4'HM] yd\x40;8?Y
+1 1 - %[;Nj3~] ;F 3b00
+0 0 - %^[1NdD}8] fz
+0 0 - %[!Z] A!ZpKqP
+0 0 - %^[3AQ] jr
+0 0 - %^[F2Hi] 2Sbaw_
+0 0 - %[T3>] ,>0
+0 0 - %^[Z'(] Upyhp]G=l>
+0 0 - %[)$w6] nOjm
+0 0 - %^[iD1|c;] q7
+0 0 - %^[9DQ] g
+0 0 - %^[:6] 4u
+0 0 - %[&oNP] k5KmZ(}Xik
+0 0 - %^[*] _LCUd=
+0 0 - %^[9N$] ?{T[(%n
+0 0 - %["1Lw] iGb>?y
+0 0 - %[X] !\x5c|Wqox>
+0 0 - %^[oJ?:r] 3aY)
+0 0 - %[w{LM{] 9QvdE)h`\x5c
+0 0 - %[/c] N
+0 0 - %^[}FrilG] 6
+0 0 - %^[Sh] 19"
+0 0 - %^[scN"80] L}t
+0 0 - %^[m|O] g;DoK9XW
+0 0 - %^[e4] cIaB
+0 0 - %[.] y
+0 0 - %[8cvWa] OK/;D;H
+0 0 - %[+vY] IDwP
+0 0 - %[X] K3-5M#YEq
+0 0 - %^[Gl] WBT{&qm
+0 0 - %[QHVIaI] THT'
+0 0 - %[jCM9] 'QfSG$G(
+0 0 - %[g] H
+0 0 - %[3=d] Z2$v+T#:~=/
+0 0 - %[9x'-] ,,
+0 0 - %^[k=7aPo] 0_|ApDz,
+0 0 - %[4] I;vfGJ\x5cDpbA
+0 0 - %[Uxn_!] P?ocr>)/
+0 0 - %[ubJJbV] fK
+0 0 - %[JYL2r] 3wlry61LERw
+0 0 - %^[Ze] EdljTmz9#
+0 0 - %[v] 7l5y)]9
+0 0 - %^[^n1s7G] UB,m/O4=)t
+0 0 - %^[T] X)<gdV%M
+0 0 - %^[ot&%W] nHH
+0 0 - %^[DD] 1ArnSoB?9d
+0 0 - %^[Td] @
+0 0 - %^[q!] j++duJr
+0 0 - %[F-1P6Q] L4d'#QC)F
+0 0 - %^[\x40/] @
+0 0 - %[l] Bug1U:k`:
+0 0 - %^[\x5c] Desg
+0 0 - %^[FP|p{] j&6AjV7ws
+0 0 - %^[q] uyS6QL:{C
+0 0 - %[_%9] 3mO{y
+0 0 - %^[*{oz] +)%3Ow
+0 0 - %^[::*r] @
+-1 0 - %[3ph{] @
+0 0 - %[%9Y}] 0$x<
+0 0 - %^[3sZ] s/NDsL?-l
+0 0 - %[/&n0] V:/z/^UC\x407
+0 0 - %[)=x] rj
+0 0 - %[`P] d0<Vz&wlm
+0 0 - %[|Xk~f?] \x40N"E>)_\x5cc3
+0 0 - %^[<vqSK] R'xe8OnXTg&
+0 0 - %^[#R`:] #3BKa
+-1 0 - %[z[`w] @
+0 0 - %[&In"Eb] YrIC
+0 0 - %^[6D] 2<s\x5cL
+0 0 - %[:D] 5t`P]\x5c1
+0 0 - %[z<HQJ-] tkJy.\x5c
+0 0 - %[\x40y] p(iHDHtj[8+
+0 0 - %[Cyg'>'] B6A<e3a
+0 0 - %[{j,;T] ](Q
+0 0 - %^[p%j] v
+0 0 - %[#,kM8] uUxH?`
+0 0 - %[z] 3SNR4=P
+0 0 - %[0}%sC] HcWUnP#'
+-1 0 - %[xG-qm] @
+0 0 - %[:] V
+0 0 - %^[U] ~$KR]=
+0 0 - %[DWV] jBK"0
+0 0 - %^[vI+}7O] TF>so(4`
+0 0 - %^[d21W] Te\x40
+0 0 - %^[_2Ld] Y~_.s!owH
+0 0 - %^[#p731] F
+0 0 - %[EU`zP] ;*l'{#[eJ
+0 0 - %[w\x5cT4] mF
+0 0 - %^[vo] ?Jqs&
+0 0 - %[_txm,O] nHy3
+0 0 - %^[0] Yk]Q-vVGY7
+1 1 - %[00-knw] [mKi*w 5b00
+0 0 - %[J~^1W}] g78r)11])b
+0 0 - %[4>] j
+0 0 - %^[jy+yj6] zKFXI?
+0 0 - %[=] :}z
+0 0 - %^[W] DZgh{];\x40
+0 0 - %^[4tW] b
+0 0 - %^[^`=a"A] E^CX]8{
+0 0 - %^[\x5cG] \x5cln
+0 0 - %[L}] ?tk
+0 0 - %[.}*cC] rO/0;q^
+0 0 - %[{kC1] %mh!N^mXMbx
+0 0 - %[K~] BBmW`Ph
+0 0 - %[F3&f5] )k&}kJQ
+0 0 - %[6<,] t\x40IaG02v\x40
+0 0 - %[srh34i] H
+0 0 - %[T,jU#] sfMZ5
+0 0 - %^[Hq"] @
+0 0 - %^[ny,1] cotYC
+0 0 - %^[Y[:] *Wu
+0 0 - %^[xB] Z
+0 0 - %^[VyRo5] S]
+0 0 - %[q-"] Fz>
+0 0 - %^[il] YbD'6i2n
+0 0 - %[[] F=
+0 0 - %[v%X/] F7f&Me|8Gf,
+0 0 - %[5] dv!\x40
+-1 0 - %[`!3`^] @
+1 2 - %[?%\x40'2] '%pD%$l 272500
+0 0 - %[7i] rC0[J5
+0 0 - %^[cH] DdZi_o&-r
+0 0 - %^[>%}y},] X
+0 0 - %^[U] J,[B
+0 0 - %[P7Z%)&] d9Zy|b&yO
+0 0 - %^[`n] L5'>3~
+0 0 - %^[Q<,y8^] 9kVlci^6A
+0 0 - %[GMt] {-R<,VYM,j
+0 0 - %^[3j\x5c?4P] evyRWov\x4034
+0 0 - %[ScAc=_] ej2(rn
+0 0 - %^["6#FpJ] #H
+0 0 - %["3K] -
+0 0 - %[S:] H>/2E"Dtq&
+0 0 - %^[!Q] S:
+0 0 - %^[\x5cM\x5co>B] wp
+0 0 - %[8(\x40Fs] Y%\x5cw
+0 0 - %^[~,c] ?c;fto\x40$S<,
+0 0 - %[%=] LTNCv{\x405s$;
+0 0 - %^[W<kV] ,{O;>Uj}`
