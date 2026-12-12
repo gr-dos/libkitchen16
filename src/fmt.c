@@ -701,6 +701,8 @@ int __cdecl __kitchen16_fmt(__k16_out out, void *ctx, const char *f, va_list ap,
             case 'c': case 's':
                 bad = mod == 'l';
                 break;
+            case 'n': case 'p':
+                break;
             case '%':
                 bad = f != start + 1;
                 break;
@@ -762,6 +764,38 @@ int __cdecl __kitchen16_fmt(__k16_out out, void *ctx, const char *f, va_list ap,
             const char *s = va_arg(ap, const char *);
 
             do_str(&e, fl, width, prec, s);
+            break;
+        }
+        case 'n': {
+            /* the count so far, which is at most LIMIT; flags, width and
+             * precision are ignored */
+            void *p = va_arg(ap, void *);
+
+            if (mod == 'l')
+                *(long *)p = (long)e.count;
+            else
+                *(int *)p = (int)e.count;
+            break;
+        }
+        case 'p': {
+            /* OOOO with near data, SSSS:OOOO with far: upper case hex,
+             * padded as a string (width and -; the rest are ignored) */
+            union {
+                void *p;
+                unsigned w[2];
+            } u;
+            char t[10], *q = t;
+            int i, k;
+
+            u.p = va_arg(ap, void *);
+            for (k = sizeof u.p / 2; k--;) {
+                for (i = 12; i >= 0; i -= 4)
+                    *q++ = "0123456789ABCDEF"[(u.w[k] >> i) & 15];
+                if (k)
+                    *q++ = ':';
+            }
+            *q = 0;
+            do_str(&e, fl & F_MINUS, width, -1, t);
             break;
         }
         default: {

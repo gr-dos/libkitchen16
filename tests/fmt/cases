@@ -47,3 +47,4 @@ fself    0 fastpath - self
 fast1    0 fastpath FAST1.DAT
 fast2    0 fastpath FAST2.DAT
 fast3    0 fastpath FAST3.DAT
+np       0 np

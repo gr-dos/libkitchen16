@@ -19,3 +19,4 @@ limits: fmt snprintf sprintf vsnprintf vsprintf c16:cstart c16:errno c16:memset
 fmt: fmt snprintf sprintf vsnprintf vsprintf c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:memcmp c16:memcpy c16:memset c16:open c16:read c16:strlen
 stack: fmt snprintf sprintf vsnprintf vsprintf c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:memcmp c16:memcpy c16:memset c16:open c16:read c16:strlen
 fastpath: fmt snprintf sprintf vsnprintf vsprintf c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:i4m c16:memcmp c16:memcpy c16:memmove c16:memset c16:open c16:read c16:strcat c16:strcmp c16:strcpy c16:strlen c16:u4d
+np: fmt snprintf sprintf vsnprintf vsprintf c16:cstart c16:errno c16:strcmp c16:strlen

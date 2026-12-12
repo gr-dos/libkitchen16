@@ -122,9 +122,13 @@ followed where Perl or the C library differs from it:
     bit, INF and NAN for E and G, padded with spaces, never zeros);
   - a null %s argument (Perl: empty; the spec: (null));
   - the 0 flag with c, s and %% (no effect, as the spec says);
-  - invalid and unsupported specifications (%n %p %a %lld %hh ... are copied as
+  - invalid and unsupported specifications (%a %lld %hh ... are copied as
     written, from the % through the offending character, no argument consumed);
-  - %p is not supported; h is the same as no modifier.
+  - h is the same as no modifier.
+%n and %p take pointers, which a data line cannot pass, and %p's output
+depends on the memory model, so they are not in the corpus: np.c tests them
+through sprintf, snprintf, vsprintf and vsnprintf, and tests/fmtio/np.c
+through printf, fprintf and their v forms.
 
 Not in the corpus, because the spec leaves them open (see the report of the
 session that wrote these): %lf %hf %Ld %hs %Ls %hc (a length modifier with a

@@ -43,7 +43,7 @@ int main(void)
     TEST(sprintf(buf, "[%s][%10s][%-10s][%.2s]", "abc", "abc", "abc", "abc"), "[abc][       abc][abc       ][ab]");
     TEST(sprintf(buf, "%c%c%c %5c|%-5c|", 'a', 'b', 'c', 'd', 'e'), "abc     d|e    |");
     TEST(sprintf(buf, "%*d|%-*d|%.*d|%*.*d", 6, 7, 6, 7, 6, 7, 8, 4, 7), "     7|7     |000007|    0007");
-    TEST(sprintf(buf, "100%% %n %lld", 1), "100% %n %lld");
+    TEST(sprintf(buf, "100%% %lld %a", 1), "100% %lld %a");
     TEST(sprintf(buf, "%s", (char *)0), "(null)");
     TEST(sprintf(buf, "%.0d|%#.0o|%.3d|%8.3d", 0, 0, 5, -5), "|0|005|    -005");
     TEST(sprintf(buf, ""), "");
