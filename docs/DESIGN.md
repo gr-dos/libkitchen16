@@ -78,7 +78,7 @@ The scanf family is built the same way: one engine (`scan`), which reads through
 2. **libc16 is a pinned dependency**, fetched from a release by version and SHA-256 (`scripts/fetch-libc16`), or taken from `LIBC16_ROOT`. Moving the pin is a deliberate change of its own.
 3. **Calling convention.** Public functions are `__cdecl`. `double` arguments and results follow `docs/ABI.md`. The helpers keep the conventions Open Watcom mandates for `-fpc`, found by experiments on our own objects.
 4. **Floating-point model.** IEEE 754 binary64, no flags. `__FDC` reports a NaN as "greater": the compiler branches on signed conditions that make `<` and `>=` complements, so at least two of the four relational operators are wrong for a NaN whatever the helper does, and "greater" is the least damaging choice (`docs/spec/fpc.md`, "Comparison"). The compiler also tests only the high 16 bits for comparisons with a literal `0.0`, `!x` and `if (x)`; the spec gives tested idioms for programs that need IEEE results. `double` to integer conversions are defined for every value (`docs/spec/fpc.md`).
-5. **Formatting.** `%e %f %g` are exactly rounded at any precision, from the exact binary value; no `%n`, `%p`, `%a`, C99 length modifiers or wide characters. `int` is 16 bits, so a result longer than 32767 characters is an error (`ERANGE`).
+5. **Formatting.** `%e %f %g` are exactly rounded at any precision, from the exact binary value; `%p` is `OOOO` with near data and `SSSS:OOOO` with far, and the scanf family reads it back; no `%a`, C99 length modifiers or wide characters. `int` is 16 bits, so a result longer than 32767 characters is an error (`ERANGE`).
 6. **Provenance.** Each module has a behavioural spec before it is implemented. The helpers, the formatting and conversion code and the math functions are written by separate sessions that are given only the spec, the tests, the headers and the build, and read no Open Watcom runtime source, header or library disassembly. The host's C library is a test oracle, never a source. `docs/LICENSE-PROVENANCE.md` records each module. Before the first release an automated similarity audit reports only scores.
 7. **Models.** The same three as libc16, from the same sources; an assembly member uses `src/model.inc`. The tiny, medium and huge models are not supported.
 8. **Releases.** `VERSION` is DOS style. Merging a pull request that changes it tags and publishes it, as libc16 does.
@@ -125,14 +125,14 @@ Measured by `make size` (`tests/size`): `tests/size/size.c` is linked once per p
 |---|---:|---:|---:|
 | one addition (`__FDA`) | 960 / 960 / 0 | 1008 / 1008 / 0 | 1024 / 1024 / 0 |
 | every `fpc` helper | 2448 / 2448 / 0 | 2576 / 2576 / 0 | 2640 / 2640 / 0 |
-| `snprintf("%g")` | 4814 / 4814 / 64 | 5358 / 5358 / 64 | 5390 / 5390 / 64 |
-| `sprintf("%.20g")` | 4800 / 4800 / 64 | 5360 / 5376 / 80 | 5376 / 5392 / 80 |
-| `printf("%g")` (with libc16's `FILE` output) | 5358 / 5406 / 144 | 6002 / 6050 / 144 | 6034 / 6082 / 144 |
-| `printf("%d %s")`, integers and strings only | 5346 / 5394 / 144 | 5990 / 6022 / 144 | 6022 / 6054 / 144 |
+| `snprintf("%g")` | 4958 / 4958 / 64 | 5518 / 5518 / 64 | 5550 / 5550 / 64 |
+| `sprintf("%.20g")` | 4944 / 4944 / 64 | 5504 / 5520 / 80 | 5536 / 5552 / 80 |
+| `printf("%g")` (with libc16's `FILE` output) | 5502 / 5550 / 144 | 6162 / 6210 / 144 | 6194 / 6242 / 144 |
+| `printf("%d %s")`, integers and strings only | 5490 / 5538 / 144 | 6150 / 6182 / 144 | 6182 / 6214 / 144 |
 | `strtod` | 2652 / 3356 / 720 | 2940 / 3644 / 720 | 2956 / 3660 / 720 |
-| `sscanf("%d %s %c %[a-z]")`, integers and strings only | 4668 / 5388 / 752 | 5196 / 5916 / 752 | 5228 / 5948 / 752 |
-| `sscanf("%lf %e")` | 4676 / 5380 / 720 | 5204 / 5924 / 736 | 5252 / 5972 / 736 |
-| `fscanf("%d")` (with libc16's `FILE` input) | 5168 / 6032 / 912 | 5780 / 6644 / 912 | 5828 / 6692 / 912 |
+| `sscanf("%d %s %c %[a-z]")`, integers and strings only | 4876 / 5596 / 752 | 5452 / 6172 / 752 | 5484 / 6204 / 752 |
+| `sscanf("%lf %e")` | 4884 / 5588 / 720 | 5476 / 6196 / 736 | 5508 / 6228 / 736 |
+| `fscanf("%d")` (with libc16's `FILE` input) | 5376 / 6240 / 912 | 6036 / 6900 / 912 | 6084 / 6948 / 912 |
 | `difftime` | 232 / 232 / 16 | 248 / 248 / 16 | 264 / 264 / 16 |
 | `sqrt` | 1432 / 1432 / 16 | 1592 / 1592 / 16 | 1592 / 1592 / 16 |
 | `sin` | 6872 / 6872 / 416 | 7160 / 7160 / 416 | 7384 / 7384 / 416 |
@@ -140,15 +140,15 @@ Measured by `make size` (`tests/size`): `tests/size/size.c` is linked once per p
 | `log` | 4608 / 4608 / 144 | 4768 / 4784 / 160 | 4976 / 4992 / 160 |
 | `pow` | 11480 / 11480 / 432 | 11912 / 11912 / 432 | 12344 / 12344 / 432 |
 | `atan2` | 5248 / 5248 / 288 | 5376 / 5376 / 288 | 5600 / 5600 / 288 |
-| what perl16 uses: the helpers, `sprintf`, `vsprintf`, `fprintf`, `atof`, `atan2 cos exp log modf pow sin sqrt` | 28708 / 29460 / 2016 | 30488 / 31224 / 2016 | 31272 / 32008 / 2016 |
-| every function | 42606 / 43518 / 2704 | 45574 / 46486 / 2720 | 46774 / 47686 / 2720 |
+| what perl16 uses: the helpers, `sprintf`, `vsprintf`, `fprintf`, `atof`, `atan2 cos exp log modf pow sin sqrt` | 28852 / 29604 / 2016 | 30632 / 31368 / 2016 | 31432 / 32168 / 2016 |
+| every function | 42958 / 43870 / 2704 | 45990 / 46902 / 2720 | 47206 / 48118 / 2720 |
 
-The `fpc` helpers share one core member (`fdcore`), so the first operation costs about 1 KB and all of them about 2.5 KB. `pow` is the largest single function: it brings in most of the `k_*` kernels, which `exp`, `log`, `sin` and `atan2` share, so a second function costs much less than its own row. The `perl` row is perl16's set, about 31 KB in the large model. `strtod`'s 672 bytes of big integers are uninitialised data in DGROUP. The libraries themselves are 82,432 (`LIBK16.LIB`), 85,504 and 87,552 bytes.
+The `fpc` helpers share one core member (`fdcore`), so the first operation costs about 1 KB and all of them about 2.5 KB. `pow` is the largest single function: it brings in most of the `k_*` kernels, which `exp`, `log`, `sin` and `atan2` share, so a second function costs much less than its own row. The `perl` row is perl16's set, about 31 KB in the large model. `strtod`'s 672 bytes of big integers are uninitialised data in DGROUP. The libraries themselves are 82,944 (`LIBK16.LIB`), 86,528 and 88,576 bytes.
 
 What a program pays for formatted input and output whatever its formats use (libc16's `docs/C90-COVERAGE.md` §7.2, issue #7):
 
-- **An integer-only `printf`** links everything `printf("%g")` does, the floating conversions included: 5,346 bytes against 5,358 in the small model (the 12 bytes are the format strings). It links no `fpc` helper and no `fdcore` (`tests/fmt/members`, `tests/fmtio/members`), since the formatter works on the bits of a `double`. The floating part is inside the single engine member `fmt`, which the integer conversions are in too.
-- **An integer-only `sscanf`** (`%d %s %c %[`) links the same as one with `%lf %e`: 4,668 bytes and 752 of DGROUP against 4,676 and 720 (the differences are the program's own data). That is the engine (about 2 KB) and `k_dec` (about 2.3 KB, and its 672 bytes of big integers in DGROUP), and no `fpc` helper. `strtod` itself is not linked; `k_dec` is the part of it the scanner needs.
+- **An integer-only `printf`** links everything `printf("%g")` does, the floating conversions included: 5,490 bytes against 5,502 in the small model (the 12 bytes are the format strings). It links no `fpc` helper and no `fdcore` (`tests/fmt/members`, `tests/fmtio/members`), since the formatter works on the bits of a `double`. The floating part is inside the single engine member `fmt`, which the integer conversions are in too.
+- **An integer-only `sscanf`** (`%d %s %c %[`) links the same as one with `%lf %e`: 4,876 bytes and 752 of DGROUP against 4,884 and 720 (the differences are the program's own data). That is the engine (about 2 KB) and `k_dec` (about 2.3 KB, and its 672 bytes of big integers in DGROUP), and no `fpc` helper. `strtod` itself is not linked; `k_dec` is the part of it the scanner needs.
 - Neither engine can leave its floating conversions out: the format is data, and `wcc` leaves no mark in an object that a call passes or reads a `double` (§5). Making them separable would need a second entry point that a program opts in to; a program that must be smaller uses libc16's `libc16_ltoa` and `libc16_ultoa`, or reads integers with `strtol`.
 - Moving `strtod`'s digits to `k_dec`, so that the two share them, cost `strtod` 288 bytes in the small model (2,364 to 2,652; also 16 of DGROUP), for one more call and the rounding to a `float`; a program that uses both `strtod` and `sscanf` pays for the big-integer code once.
 
