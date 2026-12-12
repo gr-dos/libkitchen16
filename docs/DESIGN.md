@@ -25,7 +25,7 @@ The overarching invariant is libc16's: **unused functionality must impose no cod
 
 - libc16 never depends on libkitchen16, and links unchanged without it.
 - libkitchen16 depends on libc16 for `errno`, for `FILE` output in `fmtio` and input in `scan`, for the headers (`<stdarg.h>`, `<stddef.h>`, `<stdio.h>`, `<errno.h>`) and the ABI, and for the startup of any program that uses it. `fpc` links nothing from libc16, and neither does any member that doesn't need `errno` or `FILE`. It is pinned by libc16 version (`scripts/fetch-libc16`).
-- libkitchen16 ships its own `<math.h>`, `<kitchen16.h>` and `<kitchen16/time.h>`. It adds to `<stdio.h>`, `<stdlib.h>` and `<time.h>` only through them, never in libc16's headers. (`<kitchen16/time.h>` is the first of the per-standard-header parts of issue #9; `<kitchen16.h>` includes it.)
+- libkitchen16 ships its own `<math.h>`, and adds to `<stdio.h>`, `<stdlib.h>` and `<time.h>` through one part for each (issue #9): `<kitchen16/stdio.h>` (the `printf` and `scanf` families), `<kitchen16/stdlib.h>` (`strtod`, `atof`) and `<kitchen16/time.h>` (`difftime`), never in libc16's headers. `<kitchen16.h>` includes the three and declares nothing itself, so a program that includes it is as before. A part includes only what its declarations need: `<kitchen16/stdlib.h>` and `<kitchen16/time.h>` do not include `<stdio.h>`, so libc16's `<stdlib.h>` and `<time.h>` can include them, with `LIBC16_KITCHEN16` defined (gr-dos/libc16#62), without bringing in `<stdio.h>`. `tests/hdr` tests each header alone and together, and the opt-in, against stubs that do what #62 specifies until the pinned libc16 supports it.
 
 ## 3. Conventions followed from libc16
 

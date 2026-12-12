@@ -1,7 +1,7 @@
 # Spec: `strtod` and `atof`
 
 **Members:** `strtod`, `atof` (`atof` calls `strtod`; a program that calls neither links neither), and `k_dec`, the exact conversion of the digits, which `strtod` shares with the scanf family (`docs/spec/scan.md`)  
-**Header:** `<kitchen16.h>`  
+**Header:** `<kitchen16/stdlib.h>`, which `<kitchen16.h>` includes  
 **Tests:** `tests/conv` (run by `tests/run-dos`)
 
 This is the behavioural spec an implementation is written from (DESIGN.md, decision 6). It does not describe any existing implementation.

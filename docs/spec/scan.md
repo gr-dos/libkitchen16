@@ -1,7 +1,7 @@
 # Spec: formatted input (`scan`)
 
 **Members:** `scan` (the engine), one for each of `sscanf`, `vsscanf`, `fscanf`, `vfscanf`, `scanf` and `vscanf`, and `k_dec`, the exact decimal conversion the engine shares with `strtod` (`docs/spec/conv.md`)  
-**Header:** `<kitchen16.h>`  
+**Header:** `<kitchen16/stdio.h>`, which `<kitchen16.h>` includes  
 **Tests:** `tests/scan` (run by `tests/run-dos`)
 
 This is the behavioural spec an implementation is written from (DESIGN.md, decision 6). It does not describe any existing implementation.
