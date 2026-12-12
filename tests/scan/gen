@@ -1,0 +1,627 @@
+#!/usr/bin/env perl
+
+use 5.040;
+use warnings;
+no warnings 'portable';
+use autodie;
+use FindBin qw($RealBin);
+use Math::BigInt;
+
+=head1 NAME
+
+gen - generate the data files of tests/scan
+
+=head1 SYNOPSIS
+
+  tests/scan/gen
+
+=head1 DESCRIPTION
+
+Writes tests/scan/data/*.DAT (committed). Each line of a data file is
+
+  RET USED ERR FORMAT INPUT [TARGET...]
+
+separated by single spaces, where
+
+=over
+
+=item RET
+
+the value the function must return, in decimal (-1 for C<EOF>);
+
+=item USED
+
+how many characters of INPUT it must have read and kept (not pushed back):
+a stream must continue with INPUT from there;
+
+=item ERR
+
+C<R> if C<errno> must be C<ERANGE> afterwards, C<-> if it must be left
+alone;
+
+=item FORMAT, INPUT
+
+the format and the input, with every byte except the printable ASCII
+characters 0x21 to 0x7E other than the backslash and C<@> written as
+C<\xHH> (two lower case hex digits); a field that is just C<@> is the empty
+string;
+
+=item TARGET
+
+for each pointer argument the call consumes, in order, the bytes it must
+write there as lower case hex digit pairs (the bytes in memory order), or
+C<.> if it must write nothing. The test passes eight pointers; those after
+the last TARGET must not be written to either.
+
+=back
+
+The expected values come from a model of docs/spec/scan.md written here,
+not from the host's C library (which differs: its C<int> is 32 bits, and
+it makes other choices where docs/spec/scan.md lists them). Floating values are
+rounded exactly, with Math::BigInt, to a float or a double. The model runs a
+self test of the C standard's examples and other known values before it
+writes anything.
+
+The corpus is deterministic (fixed seed).
+
+=cut
+
+# ---------------------------------------------------------- exact rounding
+
+my %FMT = (
+  f => { p => 24, emin => -149,  emax => 127,  bytes => 4, inf => '7F800000', nan => '7FC00000' },
+  d => { p => 53, emin => -1074, emax => 1023, bytes => 8, inf => '7FF0000000000000', nan => '7FF8000000000000' },
+);
+
+sub bitlen ($n) { $n->is_zero ? 0 : length($n->as_bin) - 2 }
+
+# DIGITS * 10**E rounded to the format, positive. Returns (BigInt bits, erange).
+sub round_dec ($fmt, $d, $e) {
+  my $F = $FMT{$fmt};
+  my ($p, $emin, $emax) = @$F{qw(p emin emax)};
+  my $inf = Math::BigInt->from_hex('0x' . $F->{inf});
+  return (Math::BigInt->bzero, 0) if $d->is_zero;
+  # cheap limits (the exact work would be huge for 1e99999)
+  my $ord = length($d->bstr) + $e;
+  return ($inf, 1) if $ord > ($fmt eq 'f' ? 40 : 310);
+  return (Math::BigInt->bzero, 1) if $ord < ($fmt eq 'f' ? -47 : -325);
+  my ($num, $den) = $e >= 0
+    ? ($d->copy->bmul(Math::BigInt->new(10)->bpow($e)), Math::BigInt->bone)
+    : ($d->copy, Math::BigInt->new(10)->bpow(-$e));
+  # the exponent of the last bit kept, s: value = q * 2**s
+  my $s = bitlen($num) - bitlen($den) - $p;
+  $s = $emin if $s < $emin;
+  my $top = Math::BigInt->new(2)->bpow($p);
+  my ($q, $r, $dn);
+  while (1) {
+    my $n = $num->copy;
+    $dn = $den->copy;
+    if ($s >= 0) { $dn->blsft($s) } else { $n->blsft(-$s) }
+    ($q, $r) = $n->bdiv($dn);
+    last if $q < $top;
+    $s++;
+  }
+  my $inexact = !$r->is_zero;
+  my $c = $r->copy->blsft(1)->bcmp($dn);
+  $q->binc if $c > 0 || ($c == 0 && $q->is_odd);
+  if ($q == $top) { $q->brsft(1); $s++ }
+  return (Math::BigInt->bzero, 1) if $q->is_zero;
+  my $hidden = Math::BigInt->new(2)->bpow($p - 1);
+  if ($q < $hidden) {                       # subnormal: s is emin
+    return ($q, $inexact ? 1 : 0);
+  }
+  my $biased = $s - $emin + 1;
+  return ($inf, 1) if $s + $p - 1 > $emax;
+  my $bits = Math::BigInt->new($biased)->blsft($p - 1)->badd($q->copy->bsub($hidden));
+  return ($bits, 0);
+}
+
+# The bytes of BITS (BigInt or hex string) in memory order, as hex.
+sub le_hex ($bits, $nbytes, $neg = 0) {
+  my $n = ref $bits ? $bits->copy : Math::BigInt->from_hex("0x$bits");
+  $n->badd(Math::BigInt->new(2)->bpow($nbytes * 8 - 1)) if $neg;
+  my $h = substr($n->as_hex, 2);
+  $h = ('0' x ($nbytes * 2 - length $h)) . $h;
+  return join '', reverse($h =~ /(..)/g);
+}
+
+sub int_hex ($v, $nbytes) {
+  $v %= 2**($nbytes * 8);
+  return join '', map { sprintf '%02x', ($v >> (8 * $_)) & 255 } 0 .. $nbytes - 1;
+}
+
+sub str_hex ($s) { join '', map { sprintf '%02x', ord } split //, $s }
+
+# ------------------------------------------------------------------ model
+
+my $WS = qr/[ \t\n\x0b\x0c\r]/;
+
+# Run FORMAT on INPUT. Returns (ret, used, erange, [targets]).
+sub model ($format, $input) {
+  my $pos = 0;          # characters read and kept
+  my $n = 0;            # items assigned
+  my $conv = 0;         # a conversion has completed
+  my $erange = 0;
+  my @t;
+  my $len = length $input;
+  my $f = 0;
+  my $flen = length $format;
+  my $done = sub ($r) { return ($r, $pos, $erange, [@t]) };
+  my $skipws = sub { $pos++ while $pos < $len && substr($input, $pos, 1) =~ $WS; return $pos < $len };
+  my $input_failure = sub { return $done->($conv ? $n : -1) };
+
+  while ($f < $flen) {
+    my $fc = substr($format, $f, 1);
+    if ($fc =~ $WS) {
+      $f++ while $f < $flen && substr($format, $f, 1) =~ $WS;
+      $skipws->();
+      next;
+    }
+    if ($fc ne '%') {
+      $f++;
+      return $input_failure->() if $pos >= $len;
+      return $done->($n) if substr($input, $pos, 1) ne $fc;
+      $pos++;
+      next;
+    }
+    # a specification
+    $f++;
+    my $rest = substr($format, $f);
+    $rest =~ /^(\*?)([0-9]*)([hlL]?)(.?)/s;
+    my ($sup, $wd, $mod, $cv) = ($1 ne '', $2, $3, $4);
+    $f += length($1) + length($2) + length($3) + 1;
+    my $w = $wd eq '' ? undef : $wd + 0;
+    $w = 32767 if defined $w && $w > 32767;
+    $w = undef if defined $w && $w == 0;
+    my $avail = sub { my $s = substr($input, $pos); defined $w ? substr($s, 0, $w) : $s };
+
+    if ($cv eq 'n') {
+      push @t, $mod eq 'l' ? int_hex($pos, 4) : int_hex($pos, 2) unless $sup;
+      next;
+    }
+    if ($cv eq '%') {
+      return $done->($n) if $sup || $wd ne '' || $mod ne '';
+      return $input_failure->() unless $skipws->();
+      return $done->($n) if substr($input, $pos, 1) ne '%';
+      $pos++;
+      next;
+    }
+    if ($cv eq 'c') {
+      return $done->($n) if $mod eq 'l';
+      my $cw = $w // 1;
+      return $input_failure->() if $pos >= $len;
+      my $got = substr($input, $pos, $cw);
+      $pos += length $got;
+      if (length($got) < $cw) {
+        push @t, str_hex($got) unless $sup;
+        return $done->($n);
+      }
+      push @t, str_hex($got) unless $sup;
+    } elsif ($cv eq 's') {
+      return $done->($n) if $mod eq 'l';
+      return $input_failure->() unless $skipws->();
+      my ($m) = $avail->() =~ /^([^ \t\n\x0b\x0c\r]*)/;
+      $pos += length $m;
+      push @t, str_hex($m) . '00' unless $sup;
+    } elsif ($cv eq '[') {
+      return $done->($n) if $mod eq 'l';
+      # the scanset, from the format
+      my $neg = 0;
+      if (substr($format, $f, 1) eq '^') { $neg = 1; $f++ }
+      my %set;
+      my $prev;
+      if (substr($format, $f, 1) eq ']') { $set{']'} = 1; $prev = ']'; $f++ }
+      while (1) {
+        return $done->($n) if $f >= $flen;
+        my $c = substr($format, $f, 1);
+        last if $c eq ']';
+        $f++;
+        my $nx = $f < $flen ? substr($format, $f, 1) : '';
+        if ($c eq '-' && defined $prev && $nx ne ']' && $nx ne '' && ord($prev) <= ord($nx)) {
+          $set{chr $_} = 1 for ord($prev) .. ord($nx);
+        } else {
+          $set{$c} = 1;
+        }
+        $prev = $c;
+      }
+      $f++;
+      my $m = '';
+      for my $c (split //, $avail->()) {
+        last unless ($set{$c} // 0) != $neg;
+        $m .= $c;
+      }
+      if ($m eq '') {
+        return $input_failure->() if $pos >= $len;
+        return $done->($n);
+      }
+      $pos += length $m;
+      push @t, str_hex($m) . '00' unless $sup;
+    } elsif ($cv =~ /^[diouxX]$/) {
+      return $input_failure->() unless $skipws->();
+      my $s = $avail->();
+      my ($item, $ok, $base);
+      if ($cv eq 'd' || $cv eq 'u') {
+        ($item) = $s =~ /^([+-]?[0-9]*)/;
+        $ok = $item =~ /^[+-]?[0-9]+$/;
+        $base = 10;
+      } elsif ($cv eq 'o') {
+        ($item) = $s =~ /^([+-]?[0-7]*)/;
+        $ok = $item =~ /^[+-]?[0-7]+$/;
+        $base = 8;
+      } elsif ($cv eq 'i') {
+        ($item) = $s =~ /^([+-]?(?:0[xX][0-9a-fA-F]*|0[0-7]*|[1-9][0-9]*)?)/;
+        $ok = $item =~ /^[+-]?(?:0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$/;
+      } else {
+        ($item) = $s =~ /^([+-]?(?:0[xX][0-9a-fA-F]*|[0-9a-fA-F]*))/;
+        $ok = $item =~ /^[+-]?(?:0[xX])?[0-9a-fA-F]+$/ && $item !~ /^[+-]?0[xX]$/;
+        $base = 16;
+      }
+      $pos += length $item;
+      return $done->($n) unless $ok;
+      my ($sg, $digits) = $item =~ /^([+-]?)(.*)$/;
+      if (!defined $base) {
+        $base = $digits =~ /^0[xX]/ ? 16 : $digits =~ /^0/ ? 8 : 10;
+      }
+      $digits =~ s/^0[xX]// if $base == 16;
+      my $v = Math::BigInt->from_base(lc $digits, $base);
+      my $neg = $sg eq '-';
+      my $val;
+      if ($cv eq 'd' || $cv eq 'i') {
+        my $lim = $neg ? Math::BigInt->new('2147483648') : Math::BigInt->new('2147483647');
+        if ($v > $lim) { $erange = 1; $v = $lim }
+        $val = $neg ? -$v->numify : $v->numify;
+      } else {
+        if ($v > Math::BigInt->new('4294967295')) { $erange = 1; $v = Math::BigInt->new('4294967295'); $neg = 0 }
+        $val = $neg ? -$v->numify : $v->numify;
+      }
+      push @t, int_hex($val, $mod eq 'l' ? 4 : 2) unless $sup;
+    } elsif ($cv =~ /^[efgEG]$/) {
+      return $input_failure->() unless $skipws->();
+      my $s = $avail->();
+      my $fmt = ($mod eq 'l' || $mod eq 'L') ? 'd' : 'f';
+      my $F = $FMT{$fmt};
+      my ($sg) = $s =~ /^([+-]?)/;
+      my $b = substr($s, length $sg);
+      my ($item, $kind);
+      if ($b =~ /^(?i:i)/) {
+        ($item) = $b =~ /^((?i:i(?:n(?:f(?:i(?:n(?:i(?:t(?:y)?)?)?)?)?)?)?))/;
+        $kind = $item =~ /^(?i:inf|infinity)$/ ? 'inf' : undef;
+      } elsif ($b =~ /^(?i:n)/) {
+        ($item) = $b =~ /^((?i:n(?:a(?:n(?:\([A-Za-z0-9_]*\)?)?)?)?))/;
+        $kind = $item =~ /^(?i:nan)(?:\([A-Za-z0-9_]*\))?$/ ? 'nan' : undef;
+      } else {
+        ($item) = $b =~ /^((?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]*)?|\.?)/;
+        $kind = $item =~ /^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/ ? 'num' : undef;
+      }
+      $pos += length($sg) + length($item);
+      return $done->($n) unless defined $kind;
+      unless ($sup) {
+        my $neg = $sg eq '-';
+        if ($kind eq 'inf') {
+          push @t, le_hex($F->{inf}, $F->{bytes}, $neg);
+        } elsif ($kind eq 'nan') {
+          push @t, le_hex($F->{nan}, $F->{bytes}, $neg);
+        } else {
+          my ($ip, $fp, $es, $ed) = $item =~ /^([0-9]*)(?:\.([0-9]*))?(?:[eE]([+-]?)([0-9]+))?$/;
+          $fp //= '';
+          my $e10 = 0;
+          if (defined $ed) {
+            (my $t = $ed) =~ s/^0+//;
+            $t = '0' if $t eq '';
+            $e10 = length($t) > 8 ? 100_000_000 : $t + 0;
+            $e10 = -$e10 if $es eq '-';
+          }
+          (my $digits = $ip . $fp) =~ s/^0+//;
+          my $scale = $e10 - length($fp);
+          $digits =~ s/(0+)$// and $scale += length $1;
+          my ($bits, $er) = round_dec($fmt, Math::BigInt->new($digits eq '' ? 0 : $digits), $scale);
+          $erange = 1 if $er;
+          push @t, le_hex($bits, $F->{bytes}, $neg);
+        }
+      }
+    } else {
+      return $done->($n);       # unsupported, or the format ends
+    }
+    $conv = 1;
+    $n++ unless $sup;
+  }
+  return $done->($n);
+}
+
+# ------------------------------------------------------------- self test
+
+sub selftest {
+  my @t = (
+    # C89 7.9.6.2 examples (16-bit int)
+    ["%d%f%s", "25 54.32E-1 thompson", 3, undef, ['1900', 'f2d2ad40', str_hex('thompson') . '00']],
+    ["%2d%f%*d %[0123456789]", "56789 0123 56a72", 3, 13, ['3800', '00404544', str_hex('56') . '00']],
+    ["%f%20s of %20s", "100ergs of energy", 0, 4, []],      # 100e is a matching failure
+    ["%d", "", -1, 0, []],
+    ["%d", "   ", -1, 3, []],
+    ["%d", "x", 0, 0, []],
+    ["%d", "-", 0, 1, []],
+    ["%d%d", "1", 1, 1, ['0100']],
+    ["%*d%d", "1", 0, 1, []],    # the suppressed conversion completed: not EOF
+    ["%x", "0x", 0, 2, []],
+    ["%x", "0xg", 0, 2, []],
+    ["%x", "0x1F", 1, 4, ['1f00']],
+    ["%i", "0x1F", 1, 4, ['1f00']],
+    ["%i", "017", 1, 3, ['0f00']],
+    ["%i", "09", 1, 1, ['0000']],
+    ["%ld", "2147483648", 1, 10, ['ffffff7f']],
+    ["%ld", "-2147483649", 1, 11, ['00000080']],
+    ["%lu", "-1", 1, 2, ['ffffffff']],
+    ["%u", "-1", 1, 2, ['ffff']],
+    ["%d", "40000", 1, 5, ['409c']],
+    ["%c", "", -1, 0, []],
+    ["%3c", "ab", 0, 2, ['6162']],
+    ["%3c", "abcd", 1, 3, ['616263']],
+    ["%n", "", 0, 0, ['0000']],
+    ["abc%d", "abc", -1, 3, []],
+    ["abc%d", "abx", 0, 2, []],
+    ["%lf", "1e", 0, 2, []],
+    ["%lf", "0x1p3", 1, 1, ['0000000000000000']],
+    ["%lf", "-inf", 1, 4, ['000000000000f0ff']],
+    ["%f", "infinit", 0, 7, []],
+    ["%f", "nan(a_1)", 1, 8, ['0000c07f']],
+    ["%3f", "nan(x)", 1, 3, ['0000c07f']],
+    ["%lf", "0.1", 1, 3, ['9a9999999999b93f']],
+    ["%f", "0.1", 1, 3, ['cdcccc3d']],
+    ["%f", "1e39", 1, 4, ['0000807f']],
+    ["%f", "1e-46", 1, 5, ['00000000']],
+    ["%f", "1.4e-45", 1, 7, ['01000000']],
+    ["%[^,],%s", "ab,cd", 2, 5, ['616200', '636400']],
+    ["%[]a]", "]a]b", 1, 3, ['5d615d00']],
+    ["%[a-c]", "abcd", 1, 3, ['61626300']],
+    ["%[c-a]", "a-cb", 1, 3, ['612d6300']],
+    ["%[-a]", "-a-b", 1, 3, ['2d612d00']],
+    ["%[a-]", "-a-b", 1, 3, ['2d612d00']],
+    ["%5%", "%", 0, 0, []],
+    ["%*%", "%", 0, 0, []],
+    ["%l%", "%", 0, 0, []],
+    ["%%", " %", 0, 2, []],
+    [" %% %d", "  %  5", 1, 6, ['0500']],
+  );
+  for my $t (@t) {
+    my ($fmt, $in, $ret, $used, $tg) = @$t;
+    my ($r, $u, $e, $got) = model($fmt, $in);
+    my $g = join ' ', @$got;
+    my $w = join ' ', @$tg;
+    die "selftest: '$fmt' on '$in' gave $r $u [$g], expected $ret " . ($used // '?') . " [$w]\n"
+      unless $r == $ret && (!defined $used || $u == $used) && $g eq $w;
+  }
+  # binary32 midpoint: 1 + 2**-24 rounds to even (1), + a little rounds up
+  my ($b) = round_dec('f', Math::BigInt->new('100000005960464477539062500'), -26);
+  die "selftest: float tie\n" unless le_hex($b, 4) eq '0000803f';
+  ($b) = round_dec('f', Math::BigInt->new('1000000059604644775390625001'), -27);
+  die "selftest: float above tie\n" unless le_hex($b, 4) eq '0100803f';
+}
+selftest();
+
+# ------------------------------------------------------------------ output
+
+my $datadir = "$RealBin/data";
+mkdir $datadir unless -d $datadir;
+
+my %fh;
+
+sub escape ($s) {
+  return '@' if $s eq '';
+  $s =~ s{([^\x21-\x3f\x41-\x5b\x5d-\x7e])}{sprintf '\\x%02x', ord $1}ger;
+}
+
+sub emit ($file, $format, $input) {
+  my ($ret, $used, $er, $t) = model($format, $input);
+  my $line = join ' ', $ret, $used, $er ? 'R' : '-', escape($format), escape($input),
+    map { $_ eq '' ? '.' : $_ } @$t;
+  die "too many targets: $format\n" if @$t > 8;
+  for (@$t) { die "target too long: $format\n" if length > 2 * 500 }
+  die "line too long for the test programs: $file: $format\n" if length($line) > 3000;
+  unless ($fh{$file}) {
+    open $fh{$file}, '>', "$datadir/$file.DAT";
+    binmode $fh{$file};
+  }
+  print { $fh{$file} } "$line\n";
+}
+
+my $seed = 20261211;
+srand($seed);
+sub randint ($n) { int rand $n }
+
+# ------------------------------------------------------------------- INT
+
+{
+  my @in = ('0', '1', '-1', '+1', '7', '8', '9', '10', '-0', '+0', '00', '007', '08', '012', '0x', '0X',
+    '0x0', '0x1f', '0X1F', '0xg', '0x-1', 'x1', '-x', '-0x10', '+0x10', 'ff', 'FF', 'fg', 'f', 'a', 'A',
+    '12345', '32767', '32768', '-32768', '-32769', '65535', '65536', '-65535', '-65536', '99999',
+    '2147483647', '2147483648', '-2147483648', '-2147483649', '4294967295', '4294967296', '-4294967295',
+    '-4294967296', '99999999999999999999', '-99999999999999999999', '7fffffff', '80000000', 'ffffffff',
+    '100000000', '0xffffffff', '0x100000000', '37777777777', '40000000000', '017777777777', '020000000000',
+    '1z', '12 34', '1-2', '1+2', '--1', '+-1', '-+1', '+', '-', ' ', '', ' 5', "\t\n5x", '0777', '0778',
+    '1e5', '1.5', '0b1', '١');
+  for my $cv (qw(d i o u x X)) {
+    for my $mod ('', 'h', 'l') {
+      for my $in (@in) {
+        emit(int => "%$mod$cv", $in);
+      }
+    }
+  }
+  for my $cv (qw(d i o u x)) {
+    for my $w (1, 2, 3, 5, 10, 11) {
+      for my $in ('12345678901', '-12345', '0x1234', '+0x1f', '0x', '-0', '-x', '077777') {
+        emit(int => "%$w$cv", $in);
+        emit(int => "%${w}l$cv", $in);
+      }
+    }
+    emit(int => "%*$cv%$cv", '12 34');
+    emit(int => "%*l$cv%l$cv%$cv", '12 34 56');
+    emit(int => "%$cv%$cv%$cv", '1 2');
+    emit(int => "%$cv %$cv", "1\n\n2");
+    emit(int => "%0$cv", '123');
+    emit(int => "%00003$cv", '12345');
+    emit(int => "%99999$cv", '12345');
+    emit(int => "%L$cv", '12345');
+  }
+  # random values in every base and width
+  for (1 .. 600) {
+    my $cv = (qw(d i o u x X))[randint 6];
+    my $mod = ('', 'h', 'l')[randint 3];
+    my $v = randint(2**33) - 2**32;
+    my $s = $cv =~ /[di]/ ? "$v" : $cv eq 'o' ? ($v < 0 ? '-' : '') . sprintf('%o', abs $v)
+      : ($v < 0 ? '-' : '') . sprintf(randint(2) ? '%x' : '%#X', abs $v);
+    $s = sprintf('%#o', abs $v) if $cv eq 'i' && randint(3) == 0;
+    $s = sprintf('%#x', abs $v) if $cv eq 'i' && randint(3) == 0;
+    my $w = randint(3) ? '' : 1 + randint(12);
+    emit(int => "%$w$mod$cv", (' ' x randint 3) . $s . ('', ' ', 'z', '9')[randint 4]);
+  }
+}
+
+# ------------------------------------------------------------------- STR
+
+{
+  my @in = ('', ' ', 'a', 'abc', ' abc', "\tabc def", "abc\n", "a\x01b", "\x80\xff ", 'a b c', 'x' x 40,
+    "\r\n", "\x0b\x0cq", '%', ']', '-', '^', 'abc]def', 'a-z', 'ZZZ', "\x01\x02", "\xff\xfe");
+  for my $fmt (qw(%s %3s %1s %*s%s %c %1c %2c %5c %*c%c %c%c%c %[a] %[abc] %[^abc] %[a-z] %[^a-z] %[]] %[^]]
+      %[]a] %[^]a] %[-] %[a-] %[-a] %[z-a] %[a-c-e] %[^-] %[^\n] %[\x01-\x7f] %2[a-z] %*[a-z]%s %[] %[^]
+      %[a %[^ %[a-z]%[^a-z] %[\x80-\xff] %ls %lc %l[a] %hs %Lc %0s %0c %[^%] %[%]),
+      ' %c', ' %[a-z]', '%s %s', '%s%n', '%c%n', '%[a-z]%n') {
+    (my $f = $fmt) =~ s/\\x([0-9a-f]{2})/chr hex $1/ge;
+    $f =~ s/\\n/\n/g;
+    emit(str => $f, $_) for @in;
+  }
+  emit(str => '%500c', 'y' x 500);
+  emit(str => '%499s', 'y' x 600);
+  emit(str => '%32767c', 'z' x 30);
+  # widths past what 16 bits hold: each is 32767, never a wrapped value
+  # (65536 would wrap to 0, "no width", and 65537 to 1)
+  for my $w (qw(32766 32767 32768 65535 65536 65537 100000 131073 655370 99999999999999999999)) {
+    emit(str => "%${w}s", 'abcdef ghi');
+    emit(str => "%${w}c", 'xy');
+    emit(str => "%*${w}c%n", 'xyz');
+    emit(str => "%${w}[a-z]", 'abcdef1');
+    emit(str => "%${w}d", '123456 7');
+    emit(str => "%${w}lf", '1.25e2x');
+    emit(str => "%${w}s%${w}s", 'ab cd');
+  }
+  emit(str => '%s', join '', map { chr } 1 .. 8, 14 .. 31, 33 .. 255);
+  my @chars = map { chr } 0x21 .. 0x7e;
+  for (1 .. 150) {
+    my $set = join "", map { $chars[randint(scalar @chars)] } 1 .. 1 + randint(6);
+    next if $set =~ /\]/;
+    my $in = join "", map { $chars[randint(scalar @chars)] } 1 .. randint(12);
+    emit(str => '%' . (randint(2) ? '^' : '') . "[$set]", $in);
+  }
+}
+
+# ------------------------------------------------------------------- MISC
+
+{
+  my @cases = (
+    ['', ''], ['', 'abc'], ['abc', 'abc'], ['abc', 'abd'], ['abc', 'ab'], ['abc', ''], [' ', ''],
+    [' ', '   '], [' abc', '   abc'], ['abc ', 'abc'], ['a b', 'ab'], ['a b', "a \t\n b"],
+    ["\t", " x"], ["\n%d", "\n\n 7"], ['%d,%d', '1,2'], ['%d,%d', '1 ,2'], ['%d ,%d', '1 , 2'],
+    ['%d,%d', '1;2'], ['%d%%', '5%'], ['%d%%', '5 %'], ['%d %%', '5 %'], ['%%', ''], ['%%', '%'],
+    ['%%', 'x'], ['%%%d', '%7'], ['%d%', '5%'], ['%', ''], ['%', 'x'], ['%5', 'x'], ['%*', 'x'],
+    ['%h', '1'], ['%p', '1234'], ['%a', '1.5'], ['%F', '1.5'], ['%lld', '1'], ['%hhd', '1'], ['%zd', '1'],
+    ['%y', 'y'], ['%d%y', '1y'], ['%n', 'abc'], ['%n%d', '  5'], ['%d%n', '12  '], ['%d %n', '12  '],
+    ['%ln', ''], ['%hn', ''], ['%*n%d', '5'], ['%d%n%d', '1 2'], ['x%n', 'x'], ['x%n', 'y'],
+    ['%n%n%n', ''], ['%d%d%d%d%d%d%d%d', '1 2 3 4 5 6 7 8'], ['%*d%*d%d', '1 2'], ['%*d%*d%d', '1 2 3'],
+    ['%*d', '1'], ['%*d', ''], ['%*d%n', '12'], ['%*c', ''], ['%*[a]', 'b'], ['%*s', ''],
+    ['%d%s', '12abc'], ['%s%d', 'abc12'], ['%c%d', '512'], ['%d%c', '5 x'], ['%d %c', '5 x'],
+    ['%d-%d-%d', '2026-12-11'], ['%2d%2d%2d', '261211'], ['%4d%2d%2d', '20261211'],
+    ['%[^=]=%d', 'width=80'], ['%s = %d', 'width = 80'], ['%x:%x', 'dead:beef'], ['%o%x%d', '17 17 17'],
+    ['%d%lf', '5 2.5'], ['%lf%d', '2.5 5'], ['%lf%lf', '1e 5'], ['%e%e', '1 2'], ['%f%n', '1.5x'],
+    ['%5[0-9]%d', '1234567'], ['%c%c', " \n"], ['%s', "\x01"], ['%d', "\x01" . '5'],
+    ['%3d%3d', '-12-34'], ['%3d%3d', '-1-2'], ['%1d%1d%1d', '-12'],
+    ['%d', ' ' x 300 . '7'], ['%s', ' ' x 300], ['%d' . ' ' x 200 . '%d', '1 2'],
+    # an item cut short, by the end of the input, by the width, and by a
+    # character that does not match; first and after a completed conversion
+    ['%d', '-'], ['%d%n', '-'], ['%1d', '-5'], ['%d', '-x'], ['%d', '- 5'],
+    ['%d%d', '5 -'], ['%d%1d', '5 -5'], ['%d%d', '5 -x'], ['%*d%d', '5 -'],
+    ['%lf', '1e'], ['%lf', '1e+'], ['%2lf', '1e5'], ['%3lf', '1e+5'], ['%lf', '1ex'], ['%lf', '1e+x'],
+    ['%d%lf', '5 1e'], ['%d%2lf', '5 1e5'], ['%d%lf', '5 1ex'], ['%*d%lf', '5 1e'],
+    ['%x', '0x'], ['%2x', '0x1'], ['%x', '0xg'], ['%i', '0x'], ['%d%x', '5 0x'], ['%d%2x', '5 0x1'],
+    ['%d%x', '5 0xg'], ['%*d%x', '5 0x'],
+    ['%2c', 'a'], ['%d%2c', '5a'], ['%*d%2c', '5a'], ['%2c', 'ab'], ['%2c%c', 'ab'],
+    ['%f', 'inf'], ['%f', 'infin'], ['%5f', 'infinity'], ['%f', 'infinx'], ['%d%f', '5 infin'],
+    ['%f', 'nan('], ['%f', 'nan(ab'], ['%4f', 'nan(ab)'], ['%f', 'nan(a b)'], ['%d%f', '5 nan(ab'],
+  );
+  emit(misc => @$_) for @cases;
+  # the counts %n stores, after long input
+  emit(misc => '%*s%n', 'q' x 1000);
+  emit(misc => '%*s%ln', 'q' x 1000);
+}
+
+# ------------------------------------------------------------------- FLT
+
+{
+  # the syntax: from the shapes of tests/conv's corpus
+  my @s = qw{0 1 -1 +1 007 0.0 -0.0 0. .0 .5 -.5 +.5 5. 1.5 1.5e0 1e1 1E1 1e+1 1e-1 1.e1 .1e1 1e01
+    0e0 -0e0 1e5 1e-50 123e2 12.34e-1 0.1 0.2 0.3 0.7 3.14159265358979323846 1e22 1e23 9007199254740993
+    1e 1E 1e+ 1e- 1.5e 1.5e+ .5e 1ex 1e+x 1e-x 1e++5 1e5e5 1e5.5 1ee5 1e.5 . + - +. -. .e5 +.e5 e5 E5
+    .- ..5 +-5 -+5 1..5 1.5.5 5x 5e5x 0x 0x1 0x10 0x1.8p3 0xg 0b101 00x10
+    inf INF Inf -inf +inf infinity INFINITY -Infinity infinityx infinit infini infin infi in i
+    infx inf5 inff in1 nan NAN NaN -nan +nan nanx nan1 nan() nan(abc) -nan(abc) nan(a_1) nan(0) nan(_)
+    nan( nan(abc nan(a-b) nan(a.b) nan(abc)) nan(()) na n nand nanq
+    1e999999999 1e-999999999 -1e400 1e400 1e-400 1e309 1e-324 4e-324 5e-324 1e39 1e-46 3.4028235e38
+    3.4028236e38 3.40282357e38 1.17549435e-38 1.1754942e-38 1.4e-45 7e-46 7.1e-46 1e-45 1.7976931348623157e308
+    1.7976931348623159e308 2.2250738585072011e-308 2.4703282292062328e-324 2.4703282292062327e-324};
+  push @s, ('', ' ', ' 1', "\t\n2.5", '1 2', '1,5', "1\x80", '-  1', '- 1');
+  for my $cv (qw(%lf %f %le %lg %Lf %e %E %g %G %hf)) {
+    emit(flt => $cv, $_) for @s;
+  }
+  for my $w (1 .. 6) {
+    emit(flt => "%${w}lf", $_) for qw(123456789 -1.5e+10 .5e-3 infinity -infinity nan(abc) 1e+ -.e 0x10);
+    emit(flt => "%${w}f", $_) for qw(3.14159 -0.5e2 inf);
+  }
+  emit(flt => '%*lf%lf', '1.5 2.5');
+  emit(flt => '%*f%n', '1e5x');
+  emit(flt => '%lf%lf%lf', 'inf nan -0');
+  emit(flt => '%f%f', '1.5-2.5');
+  emit(flt => '%lf', '1' . '0' x 400);
+  emit(flt => '%lf', '0.' . '0' x 400 . '1');
+  emit(flt => '%lf', '1.00000000000000011102230246251565404236316680908203125' . '0' x 900 . '1');
+  emit(flt => '%lf', '1.00000000000000011102230246251565404236316680908203125' . '0' x 900);
+  emit(flt => '%f', '1.000000059604644775390625' . '0' x 900 . '1');
+  emit(flt => '%f', '1.000000059604644775390625' . '0' x 900);
+  emit(flt => '%lf', '9' x 1200);
+  emit(flt => '%30lf', '1' x 50);
+}
+
+# ------------------------------------------------------------------ FLTR
+
+{
+  # random decimals, to a double and to a float
+  for (1 .. 700) {
+    my $nd = 1 + randint 20;
+    my $d = join '', map { randint 10 } 1 .. $nd;
+    my $pt = randint($nd + 1);
+    my $s = substr($d, 0, $pt) . '.' . substr($d, $pt);
+    $s =~ s/\.$// if randint 2;
+    $s = '0' . $s if $s =~ /^\./ && randint(2);
+    $s .= 'e' . (randint(2) ? '-' : '') . randint(330) if randint 3;
+    $s = '-' . $s if randint(4) == 0;
+    emit(fltr => '%lf', $s);
+    $s =~ s/e(-?)(\d+)$/'e' . $1 . ($2 % 45)/e;
+    emit(fltr => '%f', $s);
+  }
+  # float midpoints and their neighbours, in every binade: m * 2**e with m odd,
+  # 25 bits (a tie between two floats), written exactly in decimal
+  my $five = Math::BigInt->new(5);
+  for my $e2 (-174 .. 104) {
+    next if $e2 % 3 && $e2 > -150 && $e2 < 80;
+    my $m = Math::BigInt->new(2)->bpow(24)->badd(Math::BigInt->new(randint(2**23) * 2 + 1));
+    $m = Math::BigInt->new(randint(2**20) * 2 + 1) if $e2 < -149;
+    my ($digits, $places) = $e2 >= 0
+      ? ($m->copy->blsft($e2)->bstr, 0)
+      : ($m->copy->bmul($five->copy->bpow(-$e2))->bstr, -$e2);
+    my $s = "${digits}e-$places";
+    emit(fltr => '%f', $s);
+    emit(fltr => '%f', "${digits}1e-" . ($places + 1));
+    my $below = Math::BigInt->new($digits)->bdec->bstr;
+    emit(fltr => '%f', "${below}e-$places");
+    emit(fltr => '%lf', $s);
+  }
+}
+
+close $_ for values %fh;

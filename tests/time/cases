@@ -1,0 +1,6 @@
+# tests/time (tests/run-dos): difftime (docs/spec/time.md). Every case
+# prints "ok" (NAME.expect) and exits 0.
+
+difftime 0 difftime
+alone    0 alone
+both     0 both

@@ -1,0 +1,23 @@
+# The members each tests/scan program links (tests/check-members): its
+# libkitchen16 members, and libc16's with a c16: prefix. `scan` is the
+# engine and `k_dec` the exact decimal conversion it shares with strtod.
+# Every program that calls a function of the family links both, whatever
+# its conversions (only_ss uses only %d %s %c %[): the engine cannot tell at
+# link time that no floating conversion is used. No program links an -fpc
+# helper on account of the library (only_sd reads a double). The string
+# functions link no stream code; the stream functions link vfscanf and
+# libc16's fgetc and ungetc and what they link. scanin's fdcmp is its own
+# comparison of a double.
+
+only_ss: scan sscanf k_dec c16:cstart c16:errno
+only_sd: scan sscanf k_dec c16:cstart c16:errno
+only_vss: scan vsscanf k_dec c16:cstart c16:errno
+only_fs: scan fscanf vfscanf k_dec c16:cstart c16:doserr c16:errno c16:fdtab c16:fgetc c16:read c16:stdin c16:ungetc
+only_vfs: scan vfscanf k_dec c16:cstart c16:doserr c16:errno c16:fdtab c16:fgetc c16:read c16:stdin c16:ungetc
+only_sf: scan scanf vfscanf k_dec c16:cstart c16:doserr c16:errno c16:fdtab c16:fgetc c16:read c16:stdin c16:ungetc
+only_vsf: scan vscanf vfscanf k_dec c16:cstart c16:doserr c16:errno c16:fdtab c16:fgetc c16:read c16:stdin c16:ungetc
+scanin: scan scanf vscanf vfscanf k_dec fdcmp c16:cstart c16:doserr c16:errno c16:fdtab c16:fgetc c16:read c16:stdin c16:strcmp c16:ungetc
+errors: scan sscanf fscanf vfscanf k_dec c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fopen c16:fputs c16:open c16:read c16:remove c16:strlen c16:ungetc c16:write
+scan: scan sscanf vsscanf k_dec c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:open c16:read
+widths: scan sscanf fscanf vfscanf k_dec c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fopen c16:fwrite c16:open c16:read c16:remove c16:ungetc c16:write
+fscan: scan fscanf vfscanf k_dec c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:fwrite c16:open c16:read c16:remove c16:ungetc c16:write

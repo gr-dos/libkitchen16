@@ -47,10 +47,13 @@ enum kind {
     K_STR,      /* double f(const char *p, char **end) */
     K_FPRINTF,  /* int f(FILE *p, const char *fmt, double a), the format in q */
     K_SNPRINTF, /* int f(char *p, size_t n, const char *fmt, double a), the format in q */
+    K_SSCANF,   /* int f(const char *p, const char *fmt, four pointers), the format in q */
+    K_FSCANF,   /* int f(FILE *p, const char *fmt, four pointers), the format in q */
     K_VOID      /* void f(void), a default-convention function */
 };
 
 static volatile double sink_d;
+static char sc_t[4][1100];      /* the targets of K_SSCANF and K_FSCANF */
 static volatile int sink_i;
 
 /* Bytes of stack used by the call, or 0xFFFF if it reached the bottom of the stack. */
@@ -78,6 +81,8 @@ static unsigned measure(enum kind kind, fn_t f, double a, double b, int n, void 
     case K_STR:     rd = ((double (__cdecl *)(const char *, char **))f)((const char *)p, (char **)0); break;
     case K_FPRINTF: ri = ((int (__cdecl *)(FILE *, const char *, ...))f)((FILE *)p, q, a); break;
     case K_SNPRINTF: ri = ((int (__cdecl *)(char *, size_t, const char *, ...))f)((char *)p, (size_t)n, q, a); break;
+    case K_SSCANF:  ri = ((int (__cdecl *)(const char *, const char *, ...))f)((const char *)p, q, sc_t[0], sc_t[1], sc_t[2], sc_t[3]); break;
+    case K_FSCANF:  ri = ((int (__cdecl *)(FILE *, const char *, ...))f)((FILE *)p, q, sc_t[0], sc_t[1], sc_t[2], sc_t[3]); break;
     case K_VOID:    ((void (*)(void))f)(); break;
     }
     sti();

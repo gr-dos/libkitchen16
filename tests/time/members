@@ -1,0 +1,8 @@
+# The members each tests/time program links (tests/check-members): its
+# libkitchen16 members, and libc16's with a c16: prefix. difftime converts
+# one unsigned long to a double (fdfromi, __U4FD) and negates it (fdneg,
+# __FDN); it links nothing else, nothing of libc16's but the startup.
+
+difftime: difftime fdfromi fdneg c16:cstart
+alone: difftime fdfromi fdneg c16:cstart
+both: difftime fdfromi fdneg c16:cstart

@@ -6,3 +6,4 @@ fpc     0 stk_fpc -v
 math    0 stk_math -v
 conv    0 stk_conv -v
 io      0 stk_io -v
+scan    0 stk_scan -v

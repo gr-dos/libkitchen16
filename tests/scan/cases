@@ -1,0 +1,28 @@
+# tests/scan (tests/run-dos): NAME STATUS PROGRAM [ARGUMENTS]
+#
+# scan FILE: a data file through sscanf and vsscanf; fscan FILE: through
+# fscanf and vfscanf on a file (README.txt). Every case prints "ok"
+# (NAME.expect) and exits 0.
+
+int      0 scan INT.DAT
+str      0 scan STR.DAT
+misc     0 scan MISC.DAT
+flt      0 scan FLT.DAT
+fltr     0 scan FLTR.DAT
+fint     0 fscan INT.DAT
+fstr     0 fscan STR.DAT
+fmisc    0 fscan MISC.DAT
+fflt     0 fscan FLT.DAT
+
+# standard input is SCANIN.TXT; the only_* programs that read it get an
+# empty file (NUL)
+scanin   0 scanin <SCANIN.TXT
+errors   0 errors
+widths   0 widths
+onlyss   0 only_ss
+onlysd   0 only_sd
+onlyvss  0 only_vss
+onlyfs   0 only_fs <NUL
+onlyvfs  0 only_vfs <NUL
+onlysf   0 only_sf <NUL
+onlyvsf  0 only_vsf <NUL

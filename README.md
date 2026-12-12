@@ -14,11 +14,14 @@ It provides:
 - `vsnprintf`, `snprintf`, `vsprintf`, `sprintf`, `vfprintf`, `fprintf`,
   `vprintf` and `printf`, with `%e %f %g` exactly rounded at any precision
   (`docs/spec/fmt.md`, `fmtio.md`);
+- `sscanf`, `fscanf` and `scanf`, and their `v` forms, with `%e %f %g`
+  correctly rounded to a `float` or a `double` (`docs/spec/scan.md`);
 - `strtod` and `atof`, correctly rounded (`docs/spec/conv.md`);
+- `difftime`, exact (`docs/spec/time.md`);
 - `<math.h>`: C89 7.5 (`docs/spec/math.md`).
 
 libc16 never depends on libkitchen16. libkitchen16 depends on libc16 for
-`errno`, `FILE` output and the headers, and a program that uses it links
+`errno`, `FILE` input and output and the headers, and a program that uses it links
 libc16's startup. `docs/ABI.md` is the contract with the programs that link
 it; `docs/DESIGN.md` explains the choices.
 
@@ -36,7 +39,7 @@ It holds one directory:
 |---|---|
 | `libkitchen16-0.01/VERSION` | the version |
 | `lib/LIBK16.LIB`, `lib/LIBK16C.LIB`, `lib/LIBK16L.LIB` | the library for the small, compact and large memory models |
-| `include/` | `math.h` and `kitchen16.h` |
+| `include/` | `math.h`, `kitchen16.h` and `kitchen16/time.h` |
 | `docs/` | the ABI, design, provenance and per-module specs, and the similarity audit (`AUDIT.txt`) |
 | `BUILD.txt` | the source revision, the pinned toolchain, the flags and how to rebuild |
 | `tools/fetch-watcom` | downloads and checks the pinned Open Watcom snapshot (not included) |

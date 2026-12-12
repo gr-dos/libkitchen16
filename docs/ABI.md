@@ -61,7 +61,7 @@ From our own call-site experiments (`tests/abi/fpccmp.c`, `tests/check-abi`; `te
 
 ## The public functions
 
-Every function declared in `<kitchen16.h>` and `<math.h>` is `__cdecl`, symbol `_name`, with libc16's rules for registers, far pointers and the direction flag. `errno` is libc16's. `HUGE_VAL` is the object `__kitchen16_huge_val`.
+Every function declared in `<kitchen16.h>` (and the `<kitchen16/time.h>` it includes) and `<math.h>` is `__cdecl`, symbol `_name`, with libc16's rules for registers, far pointers and the direction flag. `errno` is libc16's, and so are `FILE` and the stream functions the `printf` and `scanf` families call (`fwrite`, `fgetc`, `ungetc`). `time_t` is libc16's `long`. `HUGE_VAL` is the object `__kitchen16_huge_val`.
 
 ## Known issues
 
