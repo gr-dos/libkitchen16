@@ -1,6 +1,6 @@
 # Spec: `strtod` and `atof`
 
-**Members:** `strtod`, `atof` (`atof` calls `strtod`; a program that calls neither links neither)  
+**Members:** `strtod`, `atof` (`atof` calls `strtod`; a program that calls neither links neither), and `k_dec`, the exact conversion of the digits, which `strtod` shares with the scanf family (`docs/spec/scan.md`)  
 **Header:** `<kitchen16.h>`  
 **Tests:** `tests/conv` (run by `tests/run-dos`)
 
@@ -62,7 +62,7 @@ A program that moves to another C library must not rely on these rows, which may
 ## Size and stack
 
 - The members use no static storage that grows with the input. The exact conversion works on a bounded buffer of digits and a big integer of a size that depends only on the format: about 1,100 bits for the largest and smallest values. A string of any length converts with the same bounded memory.
-- Stack use is at most 160 bytes for any input, counting the call's arguments and return address (`atof`'s one more call too). `tests/stack` measures it on the final library, in every model, on short, 800-digit and longer, halfway and out-of-range strings: 84, 94 and 98 bytes for `atof` (74, 80 and 82 for `strtod`); `docs/DESIGN.md` §8 has the table. The two big integers are static (672 bytes), so `strtod` is not reentrant.
+- Stack use is at most 160 bytes for any input, counting the call's arguments and return address (`atof`'s one more call too). `tests/stack` measures it on the final library, in every model, on short, 800-digit and longer, halfway and out-of-range strings; `docs/DESIGN.md` §8 has the table. The two big integers are static (672 bytes, in `k_dec`, shared with the floating conversions of the scanf family), so `strtod` is not reentrant, nor with a floating conversion of `sscanf`.
 - A program that calls neither function links none of these members.
 
 ## Must
