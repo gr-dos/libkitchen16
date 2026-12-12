@@ -96,10 +96,10 @@ Measured by `tests/stack` on the final library, in each model, with the real `fp
 | `fpc` helper, the deepest (`__FDM`) | 44 | 48 | 54 | 64 |
 | `strtod` (with `k_dec`) | 90 | 102 | 106 | 160 |
 | `atof` (one more call) | 100 | 116 | 122 | 160 |
-| `snprintf`, the widest format | 494 | 522 | 530 | 900 |
-| `fprintf` to a file, all of libc16's `fwrite` and DOS below it | 806 | 846 | 862 | `fmt`'s plus 160 plus libc16's |
-| `sscanf`, the deepest conversion | 168 | 208 | 222 | 320 |
-| `fscanf` from a file, libc16's `fgetc`, `read` and DOS below it | 224 | 264 | 284 | 480 |
+| `snprintf`, the widest format | 498 | 526 | 534 | 900 |
+| `fprintf` to a file, all of libc16's `fwrite` and DOS below it | 810 | 850 | 866 | `fmt`'s plus 160 plus libc16's |
+| `sscanf`, the deepest conversion | 174 | 218 | 232 | 320 |
+| `fscanf` from a file, libc16's `fgetc`, `read` and DOS below it | 230 | 274 | 294 | 480 |
 | `pow`, the deepest of `math` | 380 | 384 | 396 | 448 |
 | `log10` | 364 | 370 | 380 | 448 |
 | `sin`, `cos`, `tan` (1e22) | 340 | 352 | 362 | 448 |
@@ -125,14 +125,14 @@ Measured by `make size` (`tests/size`): `tests/size/size.c` is linked once per p
 |---|---:|---:|---:|
 | one addition (`__FDA`) | 960 / 960 / 0 | 1008 / 1008 / 0 | 1024 / 1024 / 0 |
 | every `fpc` helper | 2448 / 2448 / 0 | 2576 / 2576 / 0 | 2640 / 2640 / 0 |
-| `snprintf("%g")` | 4958 / 4958 / 64 | 5518 / 5518 / 64 | 5550 / 5550 / 64 |
-| `sprintf("%.20g")` | 4944 / 4944 / 64 | 5504 / 5520 / 80 | 5536 / 5552 / 80 |
-| `printf("%g")` (with libc16's `FILE` output) | 5502 / 5550 / 144 | 6162 / 6210 / 144 | 6194 / 6242 / 144 |
-| `printf("%d %s")`, integers and strings only | 5490 / 5538 / 144 | 6150 / 6182 / 144 | 6182 / 6214 / 144 |
+| `snprintf("%g")` | 5038 / 5038 / 64 | 5630 / 5630 / 64 | 5646 / 5646 / 64 |
+| `sprintf("%.20g")` | 5024 / 5024 / 64 | 5616 / 5632 / 80 | 5648 / 5664 / 80 |
+| `printf("%g")` (with libc16's `FILE` output) | 5582 / 5630 / 144 | 6258 / 6306 / 144 | 6290 / 6338 / 144 |
+| `printf("%d %s")`, integers and strings only | 5570 / 5618 / 144 | 6262 / 6294 / 144 | 6294 / 6326 / 144 |
 | `strtod` | 2652 / 3356 / 720 | 2940 / 3644 / 720 | 2956 / 3660 / 720 |
-| `sscanf("%d %s %c %[a-z]")`, integers and strings only | 4876 / 5596 / 752 | 5452 / 6172 / 752 | 5484 / 6204 / 752 |
-| `sscanf("%lf %e")` | 4884 / 5588 / 720 | 5476 / 6196 / 736 | 5508 / 6228 / 736 |
-| `fscanf("%d")` (with libc16's `FILE` input) | 5376 / 6240 / 912 | 6036 / 6900 / 912 | 6084 / 6948 / 912 |
+| `sscanf("%d %s %c %[a-z]")`, integers and strings only | 4956 / 5676 / 752 | 5516 / 6236 / 752 | 5564 / 6284 / 752 |
+| `sscanf("%lf %e")` | 4964 / 5668 / 720 | 5540 / 6260 / 736 | 5588 / 6308 / 736 |
+| `fscanf("%d")` (with libc16's `FILE` input) | 5456 / 6320 / 912 | 6100 / 6964 / 912 | 6164 / 7028 / 912 |
 | `difftime` | 232 / 232 / 16 | 248 / 248 / 16 | 264 / 264 / 16 |
 | `sqrt` | 1432 / 1432 / 16 | 1592 / 1592 / 16 | 1592 / 1592 / 16 |
 | `sin` | 6872 / 6872 / 416 | 7160 / 7160 / 416 | 7384 / 7384 / 416 |
@@ -140,15 +140,15 @@ Measured by `make size` (`tests/size`): `tests/size/size.c` is linked once per p
 | `log` | 4608 / 4608 / 144 | 4768 / 4784 / 160 | 4976 / 4992 / 160 |
 | `pow` | 11480 / 11480 / 432 | 11912 / 11912 / 432 | 12344 / 12344 / 432 |
 | `atan2` | 5248 / 5248 / 288 | 5376 / 5376 / 288 | 5600 / 5600 / 288 |
-| what perl16 uses: the helpers, `sprintf`, `vsprintf`, `fprintf`, `atof`, `atan2 cos exp log modf pow sin sqrt` | 28852 / 29604 / 2016 | 30632 / 31368 / 2016 | 31432 / 32168 / 2016 |
-| every function | 42958 / 43870 / 2704 | 45990 / 46902 / 2720 | 47206 / 48118 / 2720 |
+| what perl16 uses: the helpers, `sprintf`, `vsprintf`, `fprintf`, `atof`, `atan2 cos exp log modf pow sin sqrt` | 28932 / 29684 / 2016 | 30744 / 31480 / 2016 | 31544 / 32280 / 2016 |
+| every function | 43134 / 44046 / 2704 | 46166 / 47078 / 2720 | 47382 / 48294 / 2720 |
 
 The `fpc` helpers share one core member (`fdcore`), so the first operation costs about 1 KB and all of them about 2.5 KB. `pow` is the largest single function: it brings in most of the `k_*` kernels, which `exp`, `log`, `sin` and `atan2` share, so a second function costs much less than its own row. The `perl` row is perl16's set, about 31 KB in the large model. `strtod`'s 672 bytes of big integers are uninitialised data in DGROUP. The libraries themselves are 82,944 (`LIBK16.LIB`), 86,528 and 88,576 bytes.
 
 What a program pays for formatted input and output whatever its formats use (libc16's `docs/C90-COVERAGE.md` §7.2, issue #7):
 
-- **An integer-only `printf`** links everything `printf("%g")` does, the floating conversions included: 5,490 bytes against 5,502 in the small model (the 12 bytes are the format strings). It links no `fpc` helper and no `fdcore` (`tests/fmt/members`, `tests/fmtio/members`), since the formatter works on the bits of a `double`. The floating part is inside the single engine member `fmt`, which the integer conversions are in too.
-- **An integer-only `sscanf`** (`%d %s %c %[`) links the same as one with `%lf %e`: 4,876 bytes and 752 of DGROUP against 4,884 and 720 (the differences are the program's own data). That is the engine (about 2 KB) and `k_dec` (about 2.3 KB, and its 672 bytes of big integers in DGROUP), and no `fpc` helper. `strtod` itself is not linked; `k_dec` is the part of it the scanner needs.
+- **An integer-only `printf`** links everything `printf("%g")` does, the floating conversions included: 5,570 bytes against 5,582 in the small model (the 12 bytes are the format strings). It links no `fpc` helper and no `fdcore` (`tests/fmt/members`, `tests/fmtio/members`), since the formatter works on the bits of a `double`. The floating part is inside the single engine member `fmt`, which the integer conversions are in too.
+- **An integer-only `sscanf`** (`%d %s %c %[`) links the same as one with `%lf %e`: 4,956 bytes and 752 of DGROUP against 4,964 and 720 (the differences are the program's own data). That is the engine (about 2 KB) and `k_dec` (about 2.3 KB, and its 672 bytes of big integers in DGROUP), and no `fpc` helper. `strtod` itself is not linked; `k_dec` is the part of it the scanner needs.
 - Neither engine can leave its floating conversions out: the format is data, and `wcc` leaves no mark in an object that a call passes or reads a `double` (§5). Making them separable would need a second entry point that a program opts in to; a program that must be smaller uses libc16's `libc16_ltoa` and `libc16_ultoa`, or reads integers with `strtol`.
 - Moving `strtod`'s digits to `k_dec`, so that the two share them, cost `strtod` 288 bytes in the small model (2,364 to 2,652; also 16 of DGROUP), for one more call and the rounding to a `float`; a program that uses both `strtod` and `sscanf` pays for the big-integer code once.
 
