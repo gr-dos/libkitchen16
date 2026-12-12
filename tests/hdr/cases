@@ -9,3 +9,8 @@ pstdlib 0 pstdlib
 optin   0 optin
 optlib  0 optlib
 opttime 0 opttime
+optsfrst 0 optsfrst
+optkfrst 0 optkfrst
+optmixed 0 optmixed
+empty   0 empty
+optempty 0 optempty

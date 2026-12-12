@@ -26,6 +26,13 @@ not by the parts' guards, which would hide a missing declaration.
   optin.c    only <stdio.h>, <stdlib.h> and <time.h>, -DLIBC16_KITCHEN16
   optlib.c   only <stdlib.h>, -DLIBC16_KITCHEN16: and not <stdio.h>
   opttime.c  only <time.h>, -DLIBC16_KITCHEN16: and neither of the others
+  optsfrst.c -DLIBC16_KITCHEN16: each standard header, then its part
+  optkfrst.c -DLIBC16_KITCHEN16: each part, then its standard header;
+             both check after each pair that nothing of the next came in
+  optmixed.c mixed.c with -DLIBC16_KITCHEN16
+  empty.c    <kitchen16.h> and nothing called: links no libkitchen16
+             member (members: c16:cstart only)
+  optempty.c the same through the standard headers and -DLIBC16_KITCHEN16
 
 The opt-in programs and libc16 before #62. The pinned libc16 (0.07) does
 not know LIBC16_KITCHEN16. rules.mk then generates stubs from stub.h.in in

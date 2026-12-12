@@ -9,7 +9,7 @@
 
 HDR_DIR   := $(TEST)/hdr
 HDR_STUBS := $(HDR_DIR)/libc16-62
-HDR_OPTIN := $(HDR_DIR)/optin.obj $(HDR_DIR)/optlib.obj $(HDR_DIR)/opttime.obj
+HDR_OPTIN := $(foreach p,optin optlib opttime optsfrst optkfrst optmixed optempty,$(HDR_DIR)/$(p).obj)
 HDR_REAL   = $(shell grep -ls LIBC16_KITCHEN16 $(LIBC16_DIR)/include/stdio.h)
 
 $(HDR_STUBS)/%.h: tests/hdr/stub.h.in $(LIBC16_DEP)
@@ -18,4 +18,5 @@ $(HDR_STUBS)/%.h: tests/hdr/stub.h.in $(LIBC16_DEP)
 
 $(HDR_OPTIN): tests/hdr/lib.h $(foreach h,stdio stdlib time,$(HDR_STUBS)/$(h).h)
 $(HDR_OPTIN): TCFLAGS = $(if $(HDR_REAL),,-I$(HDR_STUBS)) $(WCFLAGS) -Itests/support -DLIBC16_KITCHEN16
+$(HDR_DIR)/optmixed.obj: tests/hdr/mixed.c
 $(HDR_DIR)/k16.obj $(HDR_DIR)/mixed.obj $(HDR_DIR)/pstdio.obj $(HDR_DIR)/pstdlib.obj: tests/hdr/lib.h

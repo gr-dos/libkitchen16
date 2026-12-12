@@ -9,3 +9,8 @@ pstdio: fmt sprintf scan sscanf k_dec c16:cstart c16:errno c16:stdout
 pstdlib: k_dec strtod atof c16:cstart c16:errno
 optlib: k_dec strtod atof c16:cstart c16:errno
 opttime: difftime fdfromi fdneg c16:cstart
+optsfrst: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+optkfrst: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+optmixed: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+empty: c16:cstart
+optempty: c16:cstart
