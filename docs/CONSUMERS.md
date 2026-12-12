@@ -5,7 +5,7 @@ What each consumer needs from libkitchen16 (DESIGN.md §1), and how it gets it.
 | Consumer | Needs | Status |
 |---|---|---|
 | `gr-dos/perl16` (Perl 3, M3.3 and M3.4 of #12) | the 16 `-fpc` helpers (`__FDA`, `__FDS`, `__FDM`, `__FDD`, `__FDC`, `__FDN`, `__EDA`, `__EDM`, `__EDD`, `__EDC`, `__FDI4`, `__FDU4`, `__I4FD`, `__U4FD`, `__FDFS`, `__FSFD`); `strtod`, `atof`; `atan2 cos exp log modf pow sin sqrt`; `sprintf`, `vsprintf`, `fprintf`, `printf` with `%e %f %g` (`%.20g` for every number) | M3.4 will link it. perl16's `tests/smoke/fpfmt` (`%.0f` of 2.5 gives 2, `1/3` prints `0.33333333333333331483`) is the check; it has not been run against this library yet |
-| `gr-dos/tcl16` | `strtod`, `sprintf`, `sscanf` | not started; all three are provided (`sscanf` after release 0.02) |
+| `gr-dos/tcl16` | `strtod`, `sprintf`, `sscanf` | not started; all three are provided (`sscanf` on `main`, after release 0.03) |
 
 perl16's audit (`docs/M3-RUNTIME-AUDIT.md`, sections 5.2, 8 and 9) gives the call-site counts and the formatting requirements these modules were specified from.
 
