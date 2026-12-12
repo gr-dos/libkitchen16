@@ -18,6 +18,7 @@ fflt     0 fscan FLT.DAT
 # empty file (NUL)
 scanin   0 scanin <SCANIN.TXT
 errors   0 errors
+widths   0 widths
 onlyss   0 only_ss
 onlysd   0 only_sd
 onlyvss  0 only_vss

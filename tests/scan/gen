@@ -492,6 +492,17 @@ sub randint ($n) { int rand $n }
   emit(str => '%500c', 'y' x 500);
   emit(str => '%499s', 'y' x 600);
   emit(str => '%32767c', 'z' x 30);
+  # widths past what 16 bits hold: each is 32767, never a wrapped value
+  # (65536 would wrap to 0, "no width", and 65537 to 1)
+  for my $w (qw(32766 32767 32768 65535 65536 65537 100000 131073 655370 99999999999999999999)) {
+    emit(str => "%${w}s", 'abcdef ghi');
+    emit(str => "%${w}c", 'xy');
+    emit(str => "%*${w}c%n", 'xyz');
+    emit(str => "%${w}[a-z]", 'abcdef1');
+    emit(str => "%${w}d", '123456 7');
+    emit(str => "%${w}lf", '1.25e2x');
+    emit(str => "%${w}s%${w}s", 'ab cd');
+  }
   emit(str => '%s', join '', map { chr } 1 .. 8, 14 .. 31, 33 .. 255);
   my @chars = map { chr } 0x21 .. 0x7e;
   for (1 .. 150) {
@@ -523,6 +534,17 @@ sub randint ($n) { int rand $n }
     ['%5[0-9]%d', '1234567'], ['%c%c', " \n"], ['%s', "\x01"], ['%d', "\x01" . '5'],
     ['%3d%3d', '-12-34'], ['%3d%3d', '-1-2'], ['%1d%1d%1d', '-12'],
     ['%d', ' ' x 300 . '7'], ['%s', ' ' x 300], ['%d' . ' ' x 200 . '%d', '1 2'],
+    # an item cut short, by the end of the input, by the width, and by a
+    # character that does not match; first and after a completed conversion
+    ['%d', '-'], ['%d%n', '-'], ['%1d', '-5'], ['%d', '-x'], ['%d', '- 5'],
+    ['%d%d', '5 -'], ['%d%1d', '5 -5'], ['%d%d', '5 -x'], ['%*d%d', '5 -'],
+    ['%lf', '1e'], ['%lf', '1e+'], ['%2lf', '1e5'], ['%3lf', '1e+5'], ['%lf', '1ex'], ['%lf', '1e+x'],
+    ['%d%lf', '5 1e'], ['%d%2lf', '5 1e5'], ['%d%lf', '5 1ex'], ['%*d%lf', '5 1e'],
+    ['%x', '0x'], ['%2x', '0x1'], ['%x', '0xg'], ['%i', '0x'], ['%d%x', '5 0x'], ['%d%2x', '5 0x1'],
+    ['%d%x', '5 0xg'], ['%*d%x', '5 0x'],
+    ['%2c', 'a'], ['%d%2c', '5a'], ['%*d%2c', '5a'], ['%2c', 'ab'], ['%2c%c', 'ab'],
+    ['%f', 'inf'], ['%f', 'infin'], ['%5f', 'infinity'], ['%f', 'infinx'], ['%d%f', '5 infin'],
+    ['%f', 'nan('], ['%f', 'nan(ab'], ['%4f', 'nan(ab)'], ['%f', 'nan(a b)'], ['%d%f', '5 nan(ab'],
   );
   emit(misc => @$_) for @cases;
   # the counts %n stores, after long input

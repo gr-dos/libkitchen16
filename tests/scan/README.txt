@@ -18,6 +18,8 @@ Files
   scanin.c      scanf and vscanf on standard input
   errors.c      a null stream, a stream open for writing, the end of a stream,
                 empty formats
+  widths.c      widths of 32767 to 20 digits on 33,000 characters, through
+                sscanf and fscanf: each reads exactly 32767
   only_*.c      one function each, for the members it links (only_ss: integers
                 and strings only; only_sd: %lf, and no -fpc helper)
 
@@ -26,9 +28,11 @@ Data files (one program run each, so a failure names the corpus)
          of int, long and unsigned long and beyond; widths that cut items;
          suppression; 600 random values in every base (fixed seed)
   STR    %s %c %[ with widths, modifiers, every place of ] - and ^ in a
-         scanset, random scansets, 500-character items, partial %c at the end
+         scanset, random scansets, 500-character items, partial %c at the end,
+         widths beyond 16 bits (65536, 65537, ...) that must not wrap
   MISC   white space and ordinary characters, %%, %n, the end of the input in
-         every place, EOF and the count after suppressed conversions, invalid
+         every place, items cut short by the end, the width or a mismatching
+         character, first and after a completed conversion, EOF and the count after suppressed conversions, invalid
          and unsupported specifications, several conversions in one format
   FLT    every floating specifier and modifier on the syntax corpus of
          tests/conv, widths that cut numbers, long digit strings, the limits

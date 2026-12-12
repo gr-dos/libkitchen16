@@ -297,13 +297,15 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
         w = 0;
         ok = 0;
         while (*f >= '0' && *f <= '9') {
+            /* saturate at 32767 before the product can pass it (and
+             * wrap: 6553 * 10 + 6 is 0 in 16 bits) */
             ok = 1;
-            if (w < 32767u)
+            if (w > 3276u || (w == 3276u && *f > '7'))
+                w = 32767u;
+            else
                 w = w * 10 + (*f - '0');
             f++;
         }
-        if (w > 32767u)
-            w = 32767u;
         if (!ok || w == 0)
             w = UNLIM;
         mod = M_NONE;
