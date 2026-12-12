@@ -34,7 +34,8 @@ extern unsigned divq(unsigned hi, unsigned lo, unsigned d);
 typedef struct {
     __k16_out out;
     void *ctx;
-    unsigned count;
+    unsigned count;             /* characters output, at most LIMIT */
+    unsigned long more;         /* the stream functions' characters past it, for %ln */
     char stop, over, limit, err;
 } E;
 
@@ -48,6 +49,7 @@ static void put(E *e, int c)
             e->stop = 1;
             return;
         }
+        e->more++;
     } else {
         e->count++;
     }
@@ -601,6 +603,34 @@ static void do_str(E *e, unsigned fl, unsigned width, int prec, const char *s)
     rep(e, ' ', after);
 }
 
+#define PLEN (sizeof(void *) * 2 + sizeof(void *) / 2 - 1)   /* 4 or 9 */
+
+/* %p: OOOO with near data, SSSS:OOOO with far: upper case hex, padded as
+ * a string (width and -; the rest are ignored). Written as it is made,
+ * with no buffer, and in a function of its own, so that it adds nothing
+ * to the frame of the engine under a floating conversion */
+static void do_ptr(E *e, unsigned fl, unsigned width, void *p)
+{
+    union {
+        void *p;
+        unsigned w[2];
+    } u;
+    int i, k;
+
+    u.p = p;
+    width = width > PLEN ? width - PLEN : 0;
+    if (!(fl & F_MINUS))
+        rep(e, ' ', width);
+    for (k = sizeof u.p / 2; k--;) {
+        for (i = 12; i >= 0; i -= 4)
+            put(e, "0123456789ABCDEF"[(u.w[k] >> i) & 15]);
+        if (k)
+            put(e, ':');
+    }
+    if (fl & F_MINUS)
+        rep(e, ' ', width);
+}
+
 /* ---- the format */
 
 static int isdig(int c)
@@ -641,6 +671,7 @@ int __cdecl __kitchen16_fmt(__k16_out out, void *ctx, const char *f, va_list ap,
     e.out = out;
     e.ctx = ctx;
     e.count = 0;
+    e.more = 0;
     e.stop = e.over = e.err = 0;
     e.limit = (char)limit;
 
@@ -700,6 +731,8 @@ int __cdecl __kitchen16_fmt(__k16_out out, void *ctx, const char *f, va_list ap,
                 break;
             case 'c': case 's':
                 bad = mod == 'l';
+                break;
+            case 'n': case 'p':
                 break;
             case '%':
                 bad = f != start + 1;
@@ -764,6 +797,20 @@ int __cdecl __kitchen16_fmt(__k16_out out, void *ctx, const char *f, va_list ap,
             do_str(&e, fl, width, prec, s);
             break;
         }
+        case 'n': {
+            /* the count so far: exact for a long; at most LIMIT for an
+             * int (or a short). Flags, width and precision are ignored */
+            if (mod == 'l')
+                *va_arg(ap, long *) = (long)(e.count + e.more);
+            else if (mod == 'h')
+                *va_arg(ap, short *) = (short)e.count;
+            else
+                *va_arg(ap, int *) = (int)e.count;
+            break;
+        }
+        case 'p':
+            do_ptr(&e, fl, width, va_arg(ap, void *));
+            break;
         default: {
             unsigned w[4];
 

@@ -161,6 +161,54 @@ static int word(struct in *in, unsigned *w, const char *s)
     return 1;
 }
 
+#if defined(__COMPACT__) || defined(__LARGE__)
+#define PTRPARTS 2              /* segment:offset */
+#else
+#define PTRPARTS 1
+#endif
+
+/* A pointer as %p writes it (docs/spec/fmt.md): 1 to 4 hex digits, and in
+ * the compact and large models a colon and 1 to 4 more (segment:offset).
+ * A part ends at its 4th digit: the last part reads nothing after it, and
+ * the first reads only its colon. Returns 0 if the item is not a matching
+ * sequence. */
+static int scanptr(struct in *in, unsigned w, u16 *seg, u16 *off)
+{
+    int c, d, n, part;
+    u16 v;
+
+    *seg = 0;
+    for (part = PTRPARTS; part; part--) {
+        v = 0;
+        n = 0;
+        c = rd(in, &w);
+        while ((d = digval(c)) < 16) {
+            v = (v << 4) | d;
+            if (++n == 4)
+                break;
+            c = rd(in, &w);
+        }
+        if (n == 0) {
+            back(in, c);
+            return 0;
+        }
+        if (part == 2) {
+            if (n == 4)
+                c = rd(in, &w);
+            if (c != ':') {
+                back(in, c);
+                return 0;
+            }
+            *seg = v;
+        } else {
+            if (n < 4)
+                back(in, c);
+            *off = v;
+        }
+    }
+    return 1;
+}
+
 #define F_NUM 0
 #define F_INF 1
 #define F_NAN 2
@@ -259,7 +307,6 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
     int c, fc, sup, mod, n = 0, conv = 0, ok, neg, kind, base, isneg, prev;
     long ex;
     u32 val;
-    void *p;
     char *s;
 
     in.get = get;
@@ -322,11 +369,12 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
         switch (fc) {
         case 'n':
             if (!sup) {
-                p = va_arg(ap, void *);
                 if (mod == M_L)
-                    *(long *)p = in.count;
+                    *va_arg(ap, long *) = in.count;
+                else if (mod == M_H)
+                    *va_arg(ap, short *) = (short)in.count;
                 else
-                    *(int *)p = (int)in.count;
+                    *va_arg(ap, int *) = (int)in.count;
             }
             continue;
 
@@ -433,11 +481,47 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
             if (!scanint(&in, w, base, fc == 'd' || fc == 'i', &val))
                 return n;
             if (!sup) {
-                p = va_arg(ap, void *);
-                if (mod == M_L)
-                    *(u32 *)p = val;
-                else
-                    *(u16 *)p = (u16)val;
+                /* the argument's own type: signed for d and i */
+                if (fc == 'd' || fc == 'i') {
+                    if (mod == M_L)
+                        *va_arg(ap, long *) = (long)val;
+                    else if (mod == M_H)
+                        *va_arg(ap, short *) = (short)val;
+                    else
+                        *va_arg(ap, int *) = (int)val;
+                } else {
+                    if (mod == M_L)
+                        *va_arg(ap, unsigned long *) = val;
+                    else if (mod == M_H)
+                        *va_arg(ap, unsigned short *) = (unsigned short)val;
+                    else
+                        *va_arg(ap, unsigned *) = (unsigned)val;
+                }
+            }
+            break;
+
+        case 'p':
+            if (!skipws(&in))
+                goto input;
+            {
+                u16 seg, off;
+
+                if (!scanptr(&in, w, &seg, &off))
+                    return n;
+                if (!sup) {
+                    /* built in a union with the pointer's own type, as
+                     * fmt's %p takes it apart, and stored as a void * */
+                    union {
+                        void *p;
+                        u16 w[2];
+                    } u;
+
+                    u.w[0] = off;
+#if PTRPARTS == 2
+                    u.w[1] = seg;
+#endif
+                    *va_arg(ap, void **) = u.p;
+                }
             }
             break;
 
@@ -451,8 +535,12 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
             if (!scanflt(&in, w, &neg, &ex, &kind))
                 return n;
             if (!sup) {
-                u16 *q = va_arg(ap, u16 *);
+                /* the argument is fetched as its own type, float * or
+                 * double *; the result is written as its IEEE bits, a
+                 * word at a time, as k_dec builds them (no floating-point
+                 * operation, and no copy) */
                 int flt = mod != M_L && mod != M_LD;
+                u16 *q = flt ? (u16 *)va_arg(ap, float *) : (u16 *)va_arg(ap, double *);
 
                 if (kind == F_NUM) {
                     __kitchen16_dec_end(neg, ex, flt, q);
@@ -474,7 +562,7 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
             break;
 
         default:
-            /* unsupported (%p among them) or a format that ends here */
+            /* unsupported, or a format that ends here */
             return n;
         }
         conv = 1;

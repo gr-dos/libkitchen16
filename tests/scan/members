@@ -21,3 +21,4 @@ errors: scan sscanf fscanf vfscanf k_dec c16:close c16:cstart c16:doserr c16:err
 scan: scan sscanf vsscanf k_dec c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:open c16:read
 widths: scan sscanf fscanf vfscanf k_dec c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fopen c16:fwrite c16:open c16:read c16:remove c16:ungetc c16:write
 fscan: scan fscanf vfscanf k_dec c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:fwrite c16:open c16:read c16:remove c16:ungetc c16:write
+ptr: scan sscanf fscanf vfscanf k_dec fmt sprintf c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fopen c16:fputs c16:open c16:read c16:remove c16:strlen c16:ungetc c16:write

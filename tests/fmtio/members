@@ -14,3 +14,4 @@ only_vpf: fmt vfprintf vprintf c16:cstart c16:doserr c16:errno c16:fdtab c16:fwr
 blocks: fmt fprintf printf vfprintf vprintf c16:cstart c16:errno c16:memcmp c16:memcpy c16:memset c16:stdout
 ioerr: fmt fprintf vfprintf c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:filelen c16:fopen c16:fwrite c16:open c16:remove c16:write
 fmtio: fmt fprintf printf vfprintf vprintf c16:args c16:argv c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fgetc c16:fgets c16:fopen c16:fread c16:fwrite c16:memcmp c16:memcpy c16:open c16:read c16:remove c16:stdout c16:strlen c16:write
+np: fmt fprintf printf vfprintf vprintf c16:close c16:cstart c16:doserr c16:errno c16:fclose c16:fdtab c16:fopen c16:fread c16:fwrite c16:memcmp c16:memcpy c16:open c16:read c16:remove c16:stdout c16:strlen c16:write

@@ -26,3 +26,4 @@ dblrand  0 fmtio DBLRAND.DAT
 dblties  0 fmtio DBLTIES.DAT
 dblexact 0 fmtio DBLEXACT.DAT
 fast3    0 fmtio FAST3.DAT
+np       0 np

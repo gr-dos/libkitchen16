@@ -304,6 +304,9 @@ sub model ($fmt, @args) {
     }
     if ($i >= $n) { $invalid_seen = 1; $out .= substr($fmt, $start); last }
     my $conv = substr($fmt, $i, 1);
+    # %n and %p take pointers, which a data line cannot pass: tested by
+    # tests/fmt/np.c and tests/fmtio/np.c instead
+    die "model: %n and %p are not in the corpus\n" if $conv eq 'n' || $conv eq 'p';
     my $between = $i - $start > 1;
     my $ok = $conv =~ /^[diuoxXeEfgG]$/ ? 1    # a modifier that does not apply is ignored
            : $conv =~ /^[cs]$/     ? $mod ne 'l'
@@ -710,13 +713,12 @@ emit('dblspec', 'P', 'x%fy%ez', ['d', $PINF], ['d', $NQNAN]);
 
   # invalid and unsupported specifications (copied as written, no argument consumed)
   my @bad = (
-    ['%n'], ['a%nb'], ['%p'], ['%a'], ['%A'], ['%F'], ['%ls'], ['%lc'], ['%lld'], ['%lli'], ['%llu'],
+    ['%a'], ['%A'], ['%F'], ['%ls'], ['%lc'], ['%lld'], ['%lli'], ['%llu'],
     ['%hhd'], ['%hld'], ['%lhd'], ['%Lld'], ['%hh'], ['%ll'], ['%lL'],
     ['%z'], ['%y%d', ['i', 9]], ['%5z%d', ['i', 9]], ['%-*z%d', ['i', 9]], ['%*5d'], ['%.*5d'], ['%**d'],
     ['%.5.3d'], ['%5-d'], ['%.5 d'], ['% %'], ['%5%'], ['%-%'], ['%.1%'], ['%l%'], ['%'], ['abc%'], ['%5'], ['%-'], ['%.'], ['%.5'], ['%*'], ['%.*'],
-    ['%l'], ['%h'], ['%L'], ['%-5.3'], ['%q%q'], ['%[x]'], ['%@'], ['100%'], ['%d%', ['i', 4]], ['%d%n%d', ['i', 1], ['i', 2]], ['%s%n', ['s', 'ab']],
+    ['%l'], ['%h'], ['%L'], ['%-5.3'], ['%q%q'], ['%[x]'], ['%@'], ['100%'], ['%d%', ['i', 4]],
     ['%i%lli%i', ['i', 1], ['i', 3]], ['%ld%lld%ld', ['l', 1], ['l', 3]],
-    ['%e%p%e', ['d', bits_of_nv(1.5)], ['d', bits_of_nv(2.5)]],
     ['%0*d%*z', ['i', 5], ['i', 3]], ['%hc'], ['%Ls'], ['%lf'], ['%hf'], ['%Ld'],
   );
   # the last five are ambiguous in the spec (a modifier with a conversion it is not listed for): not in the corpus
@@ -733,7 +735,7 @@ emit('dblspec', 'P', 'x%fy%ez', ['d', $PINF], ['d', $NQNAN]);
   my @bases = (
     ['%d', ['i', 12345]], ['%s', ['s', 'hello world']], ['%10d', ['i', -42]], ['[%-12s]', ['s', 'left']], ['%f', ['d', bits_of_nv(3.14159)]],
     ['%e', ['d', bits_of_nv(-0.000123)]], ['%g', ['d', $PINF]], ['%.20g', ['d', bits_of_nv(0.1)]], ['abc', ], ['', ], ['%c', ['i', 65]], ['%c%c', ['i', 0], ['i', 66]],
-    ['%x|%o|%u', ['i', 0xabc], ['i', 8], ['i', 65535]], ['%%'], ['%#lx', ['l', 0xdeadbeef]], ['value=%+d, text=%s!', ['i', 7], ['s', 'seven']], ['%n'], ['%5%'],
+    ['%x|%o|%u', ['i', 0xabc], ['i', 8], ['i', 65535]], ['%%'], ['%#lx', ['l', 0xdeadbeef]], ['value=%+d, text=%s!', ['i', 7], ['s', 'seven']], ['%5%'],
     ['%.30f', ['d', bits_of_nv(1.0)]], ['%.300f', ['d', bits_of_nv(1.0)]], ['%*d', ['i', 40], ['i', 1]], ['%s', ['S']],
   );
   for my $b (@bases) {
@@ -818,7 +820,7 @@ my @pc;
   $f->('%.30f', ['d', bits_of_nv(1.0)]);
   $f->('%.400f', ['d', $SUBMIN]);
   $f->('%.0f', ['d', $MAXD]);
-  $f->('%n %lld %p %5%');
+  $f->('%lld %5%');
   $f->('100%% sure');
   $f->('%*d|%-*d|%.*d', ['i', 6], ['i', 7], ['i', 6], ['i', 7], ['i', 6], ['i', 7]);
   $f->('');

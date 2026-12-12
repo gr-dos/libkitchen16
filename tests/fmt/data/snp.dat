@@ -148,13 +148,6 @@ N22	value=%+d, text=%s!	i:7 s:seven	value=+7, text=seven!	21
 N23	value=%+d, text=%s!	i:7 s:seven	value=+7, text=seven!	21
 N30	value=%+d, text=%s!	i:7 s:seven	value=+7, text=seven!	21
 P	value=%+d, text=%s!	i:7 s:seven	value=+7, text=seven!	21
-N0	%n		%n	2
-N1	%n		%n	2
-N2	%n		%n	2
-N3	%n		%n	2
-N4	%n		%n	2
-N11	%n		%n	2
-P	%n		%n	2
 N0	%5%		%5%	3
 N1	%5%		%5%	3
 N2	%5%		%5%	3

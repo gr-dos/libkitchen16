@@ -1,0 +1,4 @@
+# printf's and vprintf's lines: %p of 0xABCD:0x1234 (the segment with far data only)
+/^\[(ABCD:)?1234\]$/
+/^<(ABCD:1234|  1234)>$/
+ok
