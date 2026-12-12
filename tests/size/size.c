@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <time.h>
 #include <kitchen16.h>
 #include "testio.h"
 
@@ -20,6 +21,13 @@ volatile long l = 7;
 volatile unsigned long u = 7;
 volatile int i;
 static char buf[32];
+#if defined(SZ_sscanfi) || defined(SZ_all)
+static char buf2[32];
+#endif
+#if defined(SZ_sscanfd) || defined(SZ_all)
+volatile double d2;
+volatile float f2;
+#endif
 
 #if defined(SZ_perl) || defined(SZ_all)
 static int vsp(char *s, const char *format, ...)
@@ -53,6 +61,45 @@ int main(void)
 #endif
 #if defined(SZ_printf)
     i = printf("%g\n", a);
+#endif
+#if defined(SZ_printfi)
+    i = printf("%d %s\n", i, buf);
+#endif
+#if defined(SZ_sscanfi) || defined(SZ_all)
+    {
+        int n;
+        char c;
+
+        i = sscanf(buf, "%d %s %c %[a-z]", &n, buf2, &c, buf2);
+    }
+#endif
+#if defined(SZ_sscanfd) || defined(SZ_all)
+    {
+        double dd;
+        float ff;
+
+        i = sscanf(buf, "%lf %e", &dd, &ff);
+        d2 = dd;
+        f2 = ff;
+    }
+#endif
+#if defined(SZ_fscanf) || defined(SZ_all)
+    {
+        int n;
+
+        i = fscanf(stdin, "%d", &n);
+        i = n;
+    }
+#endif
+#if defined(SZ_all)
+    {
+        int n;
+
+        i = scanf("%d", &n);
+    }
+#endif
+#if defined(SZ_difftime) || defined(SZ_all)
+    r = difftime((time_t)l, (time_t)u);
 #endif
 #if defined(SZ_perl) || defined(SZ_all)
     i = fprintf(stdout, "%g\n", a);
