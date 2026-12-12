@@ -1,0 +1,11 @@
+# The members each tests/hdr program links (tests/check-members): its
+# libkitchen16 members, and libc16's with a c16: prefix. The same in every
+# model; which header declared a function changes nothing that is linked.
+
+k16: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+mixed: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+optin: fmt sprintf scan sscanf k_dec strtod atof difftime fdfromi fdneg c16:cstart c16:errno c16:stdout
+pstdio: fmt sprintf scan sscanf k_dec c16:cstart c16:errno c16:stdout
+pstdlib: k_dec strtod atof c16:cstart c16:errno
+optlib: k_dec strtod atof c16:cstart c16:errno
+opttime: difftime fdfromi fdneg c16:cstart

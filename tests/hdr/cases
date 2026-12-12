@@ -1,0 +1,11 @@
+# tests/hdr (tests/run-dos): <kitchen16.h> and its parts, and the libc16
+# opt-in (issue #9; README.txt). Every case prints "ok" and exits 0; most
+# of the test is that each program compiles (-wx -we).
+
+k16     0 k16
+mixed   0 mixed
+pstdio  0 pstdio
+pstdlib 0 pstdlib
+optin   0 optin
+optlib  0 optlib
+opttime 0 opttime
