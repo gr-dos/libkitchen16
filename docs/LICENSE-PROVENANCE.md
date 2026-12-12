@@ -22,11 +22,11 @@ libkitchen16's own source is MIT (`LICENSE`). Licensing is a release gate: every
 
 ## Modules
 
-| Members | Source | Spec | Authors | Status |
-|---|---|---|---|---|
+| Members | Source | Spec | Authors | Status | Review |
+|---|---|---|---|---|---|
 | `fdcore`, `fdadd`, `fdmul`, `fddiv`, `fdcmp`, `fdneg`, `fdtol`, `fdfromi`, `fdfs`, `fsfd` | `src/fd*.asm`, `src/fsfd.asm` | `docs/spec/fpc.md` | Claude (Sonnet 5.5): spec and tests in the design session, code in a separate session; human review pending | Written from the spec |
 | `fmt`, `vsnprintf`, `snprintf`, `vsprintf`, `sprintf` | `src/fmt.c`, `fmt.h`, `*sprintf.c`, `vsnprintf.c` | `docs/spec/fmt.md` | as above | Written from the spec |
-| `vfprintf`, `fprintf`, `vprintf`, `printf` | `src/*printf.c` | `docs/spec/fmtio.md` | as above | Written from the spec |
+| `vfprintf`, `fprintf`, `vprintf`, `printf` | `src/*printf.c` | `docs/spec/fmtio.md` | as above | Written from the spec | approved by Graham Ollis, 2026-12-11 |
 | `strtod`, `atof` | `src/strtod.c`, `atof.c` | `docs/spec/conv.md` | as above | Written from the spec |
 | `acos asin atan atan2 ceil cos cosh exp fabs floor fmod frexp ldexp log log10 modf pow sin sinh sqrt tan tanh`, and the shared `k_asq k_atan k_dd k_exp k_log k_powc k_powi k_scale k_sqrt k_trig` | `src/*.c`, `src/k*.h`, `src/fabs.asm` | `docs/spec/math.md` | as above | Written from the spec; see "Notes by module" |
 | `hugeval` | `src/hugeval.c` | `docs/ABI.md` | Claude (Sonnet 5.5), design session | one constant |
