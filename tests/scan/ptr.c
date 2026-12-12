@@ -94,6 +94,41 @@ int main(void)
         CHECK(fgetc(fp) == 'z');
         fclose(fp);
     }
+    /* a pointer of full length at the very end of a file: the item ends at
+     * its 4th digit, so nothing is read after it and the end of the file is
+     * not met until the next read */
+    fp = fopen("PTR.TMP", "wb");
+    CHECK(fp != 0 && fputs(FAR ? "ABCD:1234" : "1234", fp) >= 0 && fclose(fp) == 0);
+    fp = fopen("PTR.TMP", "rb");
+    CHECK(fp != 0);
+    if (fp) {
+        q = 0;
+        n = -1;
+        CHECK(fscanf(fp, "%p%n", &q, &n) == 1 && is(q, 0xABCD, 0x1234) && n == (FAR ? 9 : 4));
+        CHECK(!feof(fp) && !ferror(fp));
+        CHECK(fgetc(fp) == EOF && feof(fp));
+        fclose(fp);
+    }
+    /* shorter parts need the character after them, and with far data a
+     * first part of 4 digits still reads its colon */
+    fp = fopen("PTR.TMP", "wb");
+    CHECK(fp != 0 && fputs(FAR ? "ABCD:12" : "12", fp) >= 0 && fclose(fp) == 0);
+    fp = fopen("PTR.TMP", "rb");
+    CHECK(fp != 0);
+    if (fp) {
+        CHECK(fscanf(fp, "%p", &q) == 1 && is(q, 0xABCD, 0x12) && feof(fp));
+        fclose(fp);
+    }
+#if FAR
+    fp = fopen("PTR.TMP", "wb");
+    CHECK(fp != 0 && fputs("ABCD", fp) >= 0 && fclose(fp) == 0);
+    fp = fopen("PTR.TMP", "rb");
+    CHECK(fp != 0);
+    if (fp) {
+        CHECK(fscanf(fp, "%p", &q) == 0 && feof(fp));
+        fclose(fp);
+    }
+#endif
     remove("PTR.TMP");
     return done();
 }
