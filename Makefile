@@ -124,7 +124,7 @@ $(OBJ)/%.obj: src/%.asm src/model.inc $(TOOLS)
 	mkdir -p $(@D)
 	. ./$(TOOLS) && "$$JWASM" $(JWFLAGS) -Fo$@ $<
 
-$(OBJ)/%.obj: src/%.c $(wildcard src/*.h include/*.h) $(TOOLS) $(LIBC16_DEP)
+$(OBJ)/%.obj: src/%.c $(wildcard src/*.h include/*.h include/kitchen16/*.h) $(TOOLS) $(LIBC16_DEP)
 	mkdir -p $(@D)
 	. ./$(TOOLS) && PATH=$$WATCOM/binl64:$$PATH && wcc $(WCFLAGS) -fo=$@ $<
 
@@ -140,7 +140,7 @@ $(OBJ)/%.obj: src/%.c $(wildcard src/*.h include/*.h) $(TOOLS) $(LIBC16_DEP)
 # programs, flags).
 TEST      := $(MB)/tests
 TCFLAGS   := $(WCFLAGS) -Itests/support
-HEADERS   := $(wildcard include/*.h) tests/support/testio.h tests/support/check.h
+HEADERS   := $(wildcard include/*.h include/kitchen16/*.h) tests/support/testio.h tests/support/check.h
 SUITES    := $(patsubst tests/%/cases,%,$(wildcard tests/*/cases))
 SUITE_SRCS := $(wildcard $(patsubst %,tests/%/*.c,$(SUITES)))
 SUITE_EXES := $(patsubst tests/%.c,$(TEST)/%.EXE,$(SUITE_SRCS))
@@ -242,7 +242,7 @@ $(TOOLS): scripts/fetch-jwasm scripts/fetch-watcom $(wildcard patches/jwasm/*.pa
 STAGE := $(BUILD)/stage
 DOCS  := docs/ABI.md docs/CONSUMERS.md docs/DESIGN.md docs/LICENSE-PROVENANCE.md \
 	$(wildcard docs/spec/*.md)
-HDRS  := $(wildcard include/*.h)
+HDRS  := $(wildcard include/*.h include/kitchen16/*.h)
 
 stage: $(LIBS) $(HDRS) $(DOCS) VERSION LICENSE README.md scripts/fetch-watcom \
 		scripts/build-info scripts/fetch-jwasm scripts/fetch-libc16 Makefile
