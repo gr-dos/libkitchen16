@@ -18,7 +18,7 @@ C89 7.12.2.2; libc16's `<time.h>` (`time_t` is a `long`, seconds since 1970-01-0
 
 ## The header
 
-`<kitchen16/time.h>` is libkitchen16's part of `<time.h>` (issue #9 splits `<kitchen16.h>` into such parts). It declares `difftime`, and `time_t` with libc16's guard (`_LIBC16_TIME_T`), so it may be included alone, before or after libc16's `<time.h>`, and together with `<kitchen16.h>`, which includes it.
+`<kitchen16/time.h>` is libkitchen16's part of `<time.h>`, as `<kitchen16/stdio.h>` and `<kitchen16/stdlib.h>` are of theirs (issue #9). It declares `difftime`, and `time_t` with libc16's guard (`_LIBC16_TIME_T`), so it may be included alone, before or after libc16's `<time.h>`, and together with `<kitchen16.h>`, which includes it.
 
 ## Behaviour
 

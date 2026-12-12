@@ -3,7 +3,8 @@
  *
  * It needs only time_t, which it declares as libc16's <time.h> does (the
  * same guard), so it can be included before or after <time.h>, or alone.
- * <kitchen16.h> includes it. __cdecl, as libc16's functions are. */
+ * <kitchen16.h> includes it, and with LIBC16_KITCHEN16 defined a libc16
+ * that supports it includes it at the end of <time.h>. __cdecl, as libc16's functions are. */
 
 #ifndef _LIBKITCHEN16_TIME_H
 #define _LIBKITCHEN16_TIME_H

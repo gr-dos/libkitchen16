@@ -39,7 +39,7 @@ It holds one directory:
 |---|---|
 | `libkitchen16-0.01/VERSION` | the version |
 | `lib/LIBK16.LIB`, `lib/LIBK16C.LIB`, `lib/LIBK16L.LIB` | the library for the small, compact and large memory models |
-| `include/` | `math.h`, `kitchen16.h` and `kitchen16/time.h` |
+| `include/` | `math.h`, `kitchen16.h` and its parts `kitchen16/stdio.h`, `kitchen16/stdlib.h` and `kitchen16/time.h` |
 | `docs/` | the ABI, design, provenance and per-module specs, and the similarity audit (`AUDIT.txt`) |
 | `BUILD.txt` | the source revision, the pinned toolchain, the flags and how to rebuild |
 | `tools/fetch-watcom` | downloads and checks the pinned Open Watcom snapshot (not included) |
@@ -57,8 +57,12 @@ libc16's, with no default libraries:
 
 For the compact model compile with `-mc` and link `LIBK16C.LIB` and
 `LIBC16C.LIB`; for the large model, `-ml`, `LIBK16L.LIB` and `LIBC16L.LIB`.
-Include libc16's headers before `<kitchen16.h>`. `docs/ABI.md`, "Consumer
-build", explains each flag.
+Include `<kitchen16.h>`, or only the parts a program needs:
+`<kitchen16/stdio.h>` for the `printf` and `scanf` families,
+`<kitchen16/stdlib.h>` for `strtod` and `atof`, `<kitchen16/time.h>` for
+`difftime`. With a libc16 that supports `-DLIBC16_KITCHEN16`, the standard
+headers include the parts themselves. `docs/ABI.md`, "Consumer build",
+explains each flag.
 
 ### In a program
 

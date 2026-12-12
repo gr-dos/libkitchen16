@@ -25,7 +25,7 @@ wlink option nodefaultlibs format dos ... library $(LIBKITCHEN16)/lib/LIBK16.LIB
 | `-fpc` | floating-point operations become calls to the helpers below. Without it `wcc` emits x87 instructions and emulator fixups that need an 8087 or an emulator, neither of which a libkitchen16 program has |
 | the libc16 flags | as libc16's `docs/ABI.md`, "Consumer build" |
 
-Include libc16's headers first where a program uses both: `<kitchen16.h>` needs libc16's `size_t`, `va_list` and `FILE`. Any model other than the three is a compile error (`<math.h>` and `<kitchen16.h>` include libc16's `<_libc16.h>`). The libkitchen16 library of one model works only with libc16's of the same model.
+libkitchen16's declarations are in one part for each standard header they add to: `<kitchen16/stdio.h>` (the `printf` and `scanf` families), `<kitchen16/stdlib.h>` (`strtod`, `atof`) and `<kitchen16/time.h>` (`difftime`); `<kitchen16.h>` includes the three. Each part includes the libc16 headers whose types it uses (`<kitchen16/stdio.h>` includes `<stdio.h>`, `<stdarg.h>` and `<stddef.h>`; the other two only `<_libc16.h>`), so they may be included before or after libc16's headers, and libc16's include directory must be on the path. With `LIBC16_KITCHEN16` defined, a libc16 that supports it (gr-dos/libc16#62) includes each part at the end of its own `<stdio.h>`, `<stdlib.h>` and `<time.h>`, and a program needs only the standard headers. Any model other than the three is a compile error (`<math.h>` and every part include libc16's `<_libc16.h>`). The libkitchen16 library of one model works only with libc16's of the same model.
 
 ## Floating-point arguments and results
 
@@ -61,7 +61,7 @@ From our own call-site experiments (`tests/abi/fpccmp.c`, `tests/check-abi`; `te
 
 ## The public functions
 
-Every function declared in `<kitchen16.h>` (and the `<kitchen16/time.h>` it includes) and `<math.h>` is `__cdecl`, symbol `_name`, with libc16's rules for registers, far pointers and the direction flag. `errno` is libc16's, and so are `FILE` and the stream functions the `printf` and `scanf` families call (`fwrite`, `fgetc`, `ungetc`). `time_t` is libc16's `long`. `HUGE_VAL` is the object `__kitchen16_huge_val`.
+Every function declared in `<kitchen16.h>` (that is, in its parts) and `<math.h>` is `__cdecl`, symbol `_name`, with libc16's rules for registers, far pointers and the direction flag. `errno` is libc16's, and so are `FILE` and the stream functions the `printf` and `scanf` families call (`fwrite`, `fgetc`, `ungetc`). `time_t` is libc16's `long`. `HUGE_VAL` is the object `__kitchen16_huge_val`.
 
 ## Known issues
 

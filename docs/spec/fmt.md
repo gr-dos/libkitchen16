@@ -1,7 +1,7 @@
 # Spec: formatted output to memory (`fmt`)
 
 **Members:** one for the conversion engine and one for each of the four functions (a program that calls `sprintf` links the engine and `sprintf`, not `snprintf`); the engine may be split further, as long as the rule in "Linking" holds  
-**Header:** `<kitchen16.h>`  
+**Header:** `<kitchen16/stdio.h>`, which `<kitchen16.h>` includes  
 **Tests:** `tests/fmt` (run by `tests/run-dos`)
 
 This is the behavioural spec an implementation is written from (DESIGN.md, decision 6). It does not describe any existing implementation.
