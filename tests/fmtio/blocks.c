@@ -183,5 +183,43 @@ int main(void)
     CHECK(r < 0);
     CHECK(calls == 1);
 
+    /* %n and a failing write: the output goes to fwrite in blocks of 128,
+     * so a failure is found when a block is written, not when each
+     * character is produced. A %n before that stores its count, the
+     * characters of the block that failed included; a %n after it is not
+     * reached, and its target is left as it was. */
+    {
+        int a, b;
+
+        reset(1, 0);
+        a = b = -7;
+        r = fprintf(stdout, "%50d%n%200d%n", 1, &a, 2, &b);
+        CHECK(r < 0 && calls == 1 && a == 50 && b == -7);
+        reset(2, 0);
+        a = b = -7;
+        r = fprintf(stdout, "%200d%n%300d%n", 1, &a, 2, &b);
+        CHECK(r < 0 && calls == 2 && a == 200 && b == -7);
+        /* the failing block is the last: found at the end, after the %n */
+        reset(1, 0);
+        a = -7;
+        r = printf("%10d%n", 1, &a);
+        CHECK(r < 0 && calls == 1 && a == 10);
+        /* the 128th character fills the block and its write fails at once */
+        reset(1, 0);
+        a = -7;
+        r = wrap_vfprintf(stdout, "%128d%n", 1, &a);
+        CHECK(r < 0 && calls == 1 && a == -7);
+        /* a short write is a failure too */
+        reset(1, 3);
+        a = b = -7;
+        r = fprintf(stdout, "%127d%n%d%n", 1, &a, 2, &b);
+        CHECK(r < 0 && calls == 1 && a == 127 && b == -7);
+        /* no failure: both are stored */
+        reset(0, 0);
+        a = b = -7;
+        r = fprintf(stdout, "%200d%n%300d%n", 1, &a, 2, &b);
+        CHECK(r == 500 && a == 200 && b == 500);
+    }
+
     return done();
 }

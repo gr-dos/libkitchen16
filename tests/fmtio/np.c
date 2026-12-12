@@ -50,7 +50,7 @@ int main(void)
     FILE *fp;
     char back[64];
     int n = -1, m = -1, k;
-    long l = -1;
+    long l = -1, l2 = -1;
     const char *want = "[" P1234 "]x[" P1234 "    ]yy";
 
     u.w[0] = 0x1234;
@@ -75,12 +75,18 @@ int main(void)
     CHECK(k == (int)strlen(want) && memcmp(back, want, k) == 0);
 
     /* past 32767 characters a stream function carries on writing, so a
-     * later %n is reached, and stores 32767; the call fails with ERANGE */
+     * later %n is reached: an int stores 32767, a long the exact count; the
+     * call fails with ERANGE */
     fp = fopen("NUL", "wb");
     CHECK(fp != 0);
     if (fp) {
         n = -1;
-        CHECK(fprintf(fp, "%30000d%5000d%n", 1, 2, &n) == -1 && n == 32767);
+        l = -1;
+        CHECK(fprintf(fp, "%30000d%5000d%n%ln", 1, 2, &n, &l) == -1 && n == 32767 && l == 35000L);
+        l = -1;
+        CHECK(vfp(fp, "%32767d%ln", 1, &l) == 32767 && l == 32767L);
+        l = -1;
+        CHECK(vfp(fp, "%32767dx%ln%32767d%ln", 1, &l, 2, &l2) == -1 && l == 32768L && l2 == 65535L);
         fclose(fp);
     }
 
