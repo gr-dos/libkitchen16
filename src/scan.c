@@ -161,6 +161,46 @@ static int word(struct in *in, unsigned *w, const char *s)
     return 1;
 }
 
+#if defined(__COMPACT__) || defined(__LARGE__)
+#define PTRPARTS 2              /* segment:offset */
+#else
+#define PTRPARTS 1
+#endif
+
+/* A pointer as %p writes it (docs/spec/fmt.md): 1 to 4 hex digits, and in
+ * the compact and large models a colon and 1 to 4 more (segment:offset).
+ * Returns 0 if the item is not a matching sequence. */
+static int scanptr(struct in *in, unsigned w, u16 *seg, u16 *off)
+{
+    int c, d, n, part;
+    u16 v;
+
+    *seg = 0;
+    c = rd(in, &w);
+    for (part = PTRPARTS; part; part--) {
+        v = 0;
+        for (n = 0; n < 4 && (d = digval(c)) < 16; n++) {
+            v = (v << 4) | d;
+            c = rd(in, &w);
+        }
+        if (n == 0) {
+            back(in, c);
+            return 0;
+        }
+        if (part == 2) {
+            *seg = v;
+            if (c != ':') {
+                back(in, c);
+                return 0;
+            }
+            c = rd(in, &w);
+        } else
+            *off = v;
+    }
+    back(in, c);
+    return 1;
+}
+
 #define F_NUM 0
 #define F_INF 1
 #define F_NAN 2
@@ -441,6 +481,25 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
             }
             break;
 
+        case 'p':
+            if (!skipws(&in))
+                goto input;
+            {
+                u16 seg, off;
+
+                if (!scanptr(&in, w, &seg, &off))
+                    return n;
+                if (!sup) {
+                    u16 *q = va_arg(ap, u16 *);
+
+                    q[0] = off;
+#if PTRPARTS == 2
+                    q[1] = seg;
+#endif
+                }
+            }
+            break;
+
         case 'e':
         case 'E':
         case 'f':
@@ -474,7 +533,7 @@ int __cdecl __kitchen16_scan(__k16_get get, __k16_unget unget, void *ctx,
             break;
 
         default:
-            /* unsupported (%p among them) or a format that ends here */
+            /* unsupported, or a format that ends here */
             return n;
         }
         conv = 1;

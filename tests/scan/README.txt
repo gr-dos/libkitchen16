@@ -16,6 +16,7 @@ Files
   fscan.c       each line through fscanf and vfscanf on a binary file, and the
                 rest of the stream after the call
   scanin.c      scanf and vscanf on standard input
+  ptr.c         %p in the model built for: reads back what sprintf writes
   errors.c      a null stream, a stream open for writing, the end of a stream,
                 empty formats
   widths.c      widths of 32767 to 20 digits on 33,000 characters, through

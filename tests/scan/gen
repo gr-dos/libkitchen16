@@ -175,6 +175,8 @@ sub model ($format, $input) {
     $w = undef if defined $w && $w == 0;
     my $avail = sub { my $s = substr($input, $pos); defined $w ? substr($s, 0, $w) : $s };
 
+    # %p depends on the memory model: tests/scan/ptr.c tests it
+    die "model: %p is not in the corpus\n" if $cv eq 'p';
     if ($cv eq 'n') {
       push @t, $mod eq 'l' ? int_hex($pos, 4) : int_hex($pos, 2) unless $sup;
       next;
@@ -522,7 +524,7 @@ sub randint ($n) { int rand $n }
     ["\t", " x"], ["\n%d", "\n\n 7"], ['%d,%d', '1,2'], ['%d,%d', '1 ,2'], ['%d ,%d', '1 , 2'],
     ['%d,%d', '1;2'], ['%d%%', '5%'], ['%d%%', '5 %'], ['%d %%', '5 %'], ['%%', ''], ['%%', '%'],
     ['%%', 'x'], ['%%%d', '%7'], ['%d%', '5%'], ['%', ''], ['%', 'x'], ['%5', 'x'], ['%*', 'x'],
-    ['%h', '1'], ['%p', '1234'], ['%a', '1.5'], ['%F', '1.5'], ['%lld', '1'], ['%hhd', '1'], ['%zd', '1'],
+    ['%h', '1'], ['%a', '1.5'], ['%F', '1.5'], ['%lld', '1'], ['%hhd', '1'], ['%zd', '1'],
     ['%y', 'y'], ['%d%y', '1y'], ['%n', 'abc'], ['%n%d', '  5'], ['%d%n', '12  '], ['%d %n', '12  '],
     ['%ln', ''], ['%hn', ''], ['%*n%d', '5'], ['%d%n%d', '1 2'], ['x%n', 'x'], ['x%n', 'y'],
     ['%n%n%n', ''], ['%d%d%d%d%d%d%d%d', '1 2 3 4 5 6 7 8'], ['%*d%*d%d', '1 2'], ['%*d%*d%d', '1 2 3'],
